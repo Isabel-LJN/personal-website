@@ -13,6 +13,7 @@ const zh: Dictionary = {
   },
   nav: [
     { label: "我是谁", href: "/about" },
+    { label: "知识库", href: "/knowledge" },
     { label: "随便写写", href: "/blog" },
   ],
   common: {
@@ -38,6 +39,7 @@ const zh: Dictionary = {
     searchHint: "↑↓ 选择 · Enter 打开 · Esc 关闭",
     searchBlog: "文章",
     searchWork: "作品",
+    searchKnowledge: "知识",
     scrollToTop: "回到顶部",
   },
   intro: {
@@ -552,6 +554,19 @@ const zh: Dictionary = {
     ],
     empty: "这个分类下还没有文章。",
     hiddenWords: ["系统", "搜索", "产品", "笔记"],
+  },
+  knowledge: {
+    metaTitle: "知识库",
+    metaDescription: "产品、增长与 SEO 的概念笔记——左栏浏览，右栏阅读。",
+    subtitle: "知识库",
+    title: "把概念讲清楚",
+    description: "顶部选主题，左侧点条目，右侧看正文——像翻手册一样读。",
+    navLabel: "知识目录",
+    topicsLabel: "主题",
+    indexLabel: "本类目录",
+    readMinutes: "分钟阅读",
+    takeawayLabel: "带走一句",
+    empty: "这个主题下还没有内容。",
   },
   works: {
     metaTitle: "作品",

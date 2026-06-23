@@ -307,6 +307,11 @@
     color: #2e6bff;
   }
 
+  .site-search-badge--knowledge {
+    background: color-mix(in srgb, #7b5cff 14%, var(--color-surface));
+    color: #7b5cff;
+  }
+
   .site-search-category {
     @apply shrink-0 rounded-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider;
     color: var(--color-text-dim);
@@ -574,5 +579,112 @@
     .about-hero-label-dot {
       animation: none;
     }
+  }
+
+  /* Knowledge base */
+  .knowledge-hero-bg {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(123, 92, 255, 0.14) 0%, transparent 48%),
+      radial-gradient(circle at 82% 78%, rgba(241, 229, 0, 0.1) 0%, transparent 45%),
+      linear-gradient(
+        145deg,
+        rgba(250, 248, 244, 0.95) 0%,
+        rgba(240, 236, 228, 0.88) 100%
+      );
+  }
+
+  .knowledge-hero-grid {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 100%);
+  }
+
+  .knowledge-sidebar-panel {
+    @apply rounded-2xl border border-[var(--color-border)] p-4 backdrop-blur-md sm:p-5;
+    background: color-mix(in srgb, var(--color-background) 78%, transparent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+  }
+
+  .knowledge-sidebar-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-border) 20%,
+      var(--color-border) 80%,
+      transparent
+    );
+  }
+
+  .knowledge-sidebar-scroll {
+    max-height: min(58vh, 32rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-foreground) 18%, transparent) transparent;
+  }
+
+  .knowledge-category-sticky {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 20;
+    padding-block: 0.25rem;
+  }
+
+  .knowledge-category-sticky--page-top {
+    top: 3.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .knowledge-category-sticky {
+      top: 4rem;
+    }
+
+    .knowledge-category-sticky--page-top {
+      top: 3.75rem;
+    }
+  }
+
+  .knowledge-category-panel {
+    @apply rounded-2xl border border-[var(--color-border)] p-4 backdrop-blur-md sm:p-5;
+    background: color-mix(in srgb, var(--color-background) 82%, transparent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+  }
+
+  .knowledge-article-panel {
+    @apply rounded-2xl border border-[var(--color-border)] p-6 backdrop-blur-sm sm:p-8 lg:p-10;
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .knowledge-callout {
+    @apply rounded-2xl border p-4 sm:p-5;
+    border-color: color-mix(in srgb, var(--callout-accent, #7b5cff) 22%, var(--color-border));
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--callout-accent, #7b5cff) 8%, var(--color-surface)) 0%,
+      color-mix(in srgb, var(--color-surface) 96%, transparent) 100%
+    );
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  .knowledge-callout-badge {
+    @apply inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em];
+    color: var(--callout-accent, #7b5cff);
+    background: color-mix(in srgb, var(--callout-accent, #7b5cff) 12%, var(--color-surface));
+  }
+
+  .knowledge-takeaway {
+    @apply rounded-2xl border border-[var(--color-border)] p-5 sm:p-6;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 28%, var(--color-surface)) 0%,
+      color-mix(in srgb, var(--color-surface) 95%, transparent) 100%
+    );
   }
 }

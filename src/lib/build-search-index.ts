@@ -1,5 +1,6 @@
 import { getBlogPosts } from "@/lib/data";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { getAllKnowledgeArticles } from "@/i18n/knowledge-content";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { slugForDbCategory } from "@/lib/blog-categories";
 import type { SearchIndexItem } from "@/lib/search";
@@ -48,5 +49,17 @@ export async function buildSearchIndex(locale: Locale): Promise<SearchIndexItem[
     })
   );
 
-  return [...blogItems, ...workItems];
+  const knowledgeItems: SearchIndexItem[] = getAllKnowledgeArticles(locale).map(
+    ({ category, article }) => ({
+      id: `knowledge-${category.slug}-${article.slug}`,
+      kind: "knowledge" as const,
+      title: article.title,
+      excerpt: article.excerpt,
+      href: `${localizedPath(locale, "/knowledge")}?category=${category.slug}&article=${article.slug}`,
+      tags: [category.label],
+      categoryLabel: category.label,
+    })
+  );
+
+  return [...blogItems, ...workItems, ...knowledgeItems];
 }

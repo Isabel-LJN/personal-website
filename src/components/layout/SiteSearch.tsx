@@ -243,12 +243,16 @@ export function SiteSearch({ className }: SiteSearchProps) {
                         "site-search-badge",
                         item.kind === "blog"
                           ? "site-search-badge--blog"
-                          : "site-search-badge--work"
+                          : item.kind === "knowledge"
+                            ? "site-search-badge--knowledge"
+                            : "site-search-badge--work"
                       )}
                     >
                       {item.kind === "blog"
                         ? dict.common.searchBlog
-                        : dict.common.searchWork}
+                        : item.kind === "knowledge"
+                          ? dict.common.searchKnowledge
+                          : dict.common.searchWork}
                     </span>
                     <span className="min-w-0 flex-1 text-left">
                       <span className="block truncate text-sm font-medium text-[var(--color-foreground)]">

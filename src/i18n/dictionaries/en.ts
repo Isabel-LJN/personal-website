@@ -13,6 +13,7 @@ const en: Dictionary = {
   },
   nav: [
     { label: "Profile", href: "/about" },
+    { label: "Knowledge", href: "/knowledge" },
     { label: "Writing", href: "/blog" },
   ],
   common: {
@@ -38,6 +39,7 @@ const en: Dictionary = {
     searchHint: "↑↓ navigate · Enter open · Esc close",
     searchBlog: "Post",
     searchWork: "Project",
+    searchKnowledge: "Knowledge",
     scrollToTop: "Back to top",
   },
   intro: {
@@ -559,6 +561,21 @@ const en: Dictionary = {
     ],
     empty: "Nothing published in this lane yet.",
     hiddenWords: ["Systems", "Search", "Product", "Notes"],
+  },
+  knowledge: {
+    metaTitle: "Knowledge",
+    metaDescription:
+      "Concept notes on product, growth, and SEO — browse left, read right.",
+    subtitle: "Knowledge",
+    title: "Concepts, clarified",
+    description:
+      "Pick a topic above, an entry on the left, read on the right — like flipping through a manual.",
+    navLabel: "Knowledge index",
+    topicsLabel: "Topic",
+    indexLabel: "In this topic",
+    readMinutes: "min read",
+    takeawayLabel: "Takeaway",
+    empty: "Nothing in this topic yet.",
   },
   works: {
     metaTitle: "Work",

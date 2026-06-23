@@ -155,6 +155,7 @@ export interface Dictionary {
     searchHint: string;
     searchBlog: string;
     searchWork: string;
+    searchKnowledge: string;
     scrollToTop: string;
   };
   intro: {
@@ -220,6 +221,19 @@ export interface Dictionary {
     categories: { slug: "cs" | "seo" | "product"; label: string }[];
     empty: string;
     hiddenWords: string[];
+  };
+  knowledge: {
+    metaTitle: string;
+    metaDescription: string;
+    subtitle: string;
+    title: string;
+    description: string;
+    navLabel: string;
+    topicsLabel: string;
+    indexLabel: string;
+    readMinutes: string;
+    takeawayLabel: string;
+    empty: string;
   };
   works: {
     metaTitle: string;
