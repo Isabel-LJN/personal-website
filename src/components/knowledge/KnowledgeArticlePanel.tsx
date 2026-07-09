@@ -4,14 +4,18 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { CSSProperties } from "react";
 import type { KnowledgeArticle } from "@/i18n/knowledge-content";
 import { slugifyHeading } from "@/lib/slugify-heading";
+import { KnowledgeBody } from "./render-knowledge-body";
+
+import type { KnowledgeCategorySlug } from "@/lib/knowledge";
 
 interface KnowledgeArticlePanelProps {
   article: KnowledgeArticle;
   readMinutesLabel: string;
   takeawayLabel: string;
+  onArticleLink?: (category: KnowledgeCategorySlug, article: string) => void;
 }
 
-function renderInline(text: string) {
+function renderTakeaway(text: string) {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
@@ -28,6 +32,7 @@ export function KnowledgeArticlePanel({
   article,
   readMinutesLabel,
   takeawayLabel,
+  onArticleLink,
 }: KnowledgeArticlePanelProps) {
   const reduce = useReducedMotion();
   const ease = [0.22, 1, 0.36, 1] as const;
@@ -45,7 +50,9 @@ export function KnowledgeArticlePanel({
           {article.readMinutes} {readMinutesLabel}
         </p>
         <h1 className="knowledge-doc-title">{article.title}</h1>
-        <p className="knowledge-doc-intro">{renderInline(article.intro)}</p>
+        <div className="knowledge-doc-intro">
+          <KnowledgeBody text={article.intro} onArticleLink={onArticleLink} />
+        </div>
       </header>
 
       {article.callouts && article.callouts.length > 0 && (
@@ -89,9 +96,9 @@ export function KnowledgeArticlePanel({
               transition={{ duration: 0.35, delay: 0.06 * (index + 1), ease }}
             >
               <h2 className="knowledge-doc-section-title">{section.heading}</h2>
-              <p className="knowledge-doc-section-body">
-                {renderInline(section.body)}
-              </p>
+              <div className="knowledge-doc-section-body">
+                <KnowledgeBody text={section.body} onArticleLink={onArticleLink} />
+              </div>
             </motion.section>
           );
         })}
@@ -102,7 +109,7 @@ export function KnowledgeArticlePanel({
           {takeawayLabel}
         </p>
         <p className="text-base font-medium leading-relaxed text-[var(--color-foreground)]">
-          {renderInline(article.takeaway)}
+          {renderTakeaway(article.takeaway)}
         </p>
       </div>
     </motion.article>

@@ -161,7 +161,7 @@ async function loadKnowledgeFromDb(locale: Locale): Promise<KnowledgeContent> {
 }
 
 /** Bump when knowledge schema/content changes to bust stale ISR cache. */
-const KNOWLEDGE_CACHE_VERSION = "2025-06-22";
+const KNOWLEDGE_CACHE_VERSION = "2025-07-09-internal-links";
 
 const getKnowledgeFromDbCached = unstable_cache(
   async (locale: Locale) => loadKnowledgeFromDb(locale),

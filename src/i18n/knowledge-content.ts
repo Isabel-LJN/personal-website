@@ -235,25 +235,84 @@ const zh: KnowledgeContent = {
     seo: [
       {
         slug: "what-is-seo",
-        title: "SEO 是什么",
-        excerpt: "Search Engine Optimization——让内容在搜索引擎里被找到、被点击。",
-        readMinutes: 3,
+        title: "SEO 简单介绍",
+        excerpt:
+          "独立站获客、谷歌三大流量路径、SEO 定义与分类，以及站内优化的关键词根基。",
+        readMinutes: 12,
         intro:
-          "**SEO** 是 **Search Engine Optimization**（搜索引擎优化）的缩写：通过优化网站与内容，提升在 Google、百度等搜索结果中的**可见度与点击**。",
+          "搭建并运营谷歌独立站（Independent Site）的目的，是**获取精准流量、吸引潜在客户进店，最终实现咨询、下单与成交**。网站要产生订单，最基础的前提是：客户能看见你、愿意点进来。海外客户找产品、找货源，主要就是在谷歌搜索关键词（例如 clothes wholesale）。想从海量结果里被找到，就要理解谷歌的流量获取体系。",
         sections: [
           {
-            heading: "英文全称 · Search Engine Optimization",
+            heading: "谷歌三大线上获客方式",
             body:
-              "直译即**搜索引擎优化**。目标不是「骗过算法」，而是让页面**结构清晰、内容匹配搜索意图**，使搜索引擎能正确理解并推荐给你的目标用户。",
+              "1. **SEO 搜索引擎优化（免费自然流量）**\n不直接给谷歌投广告费，通过优化网站内容、页面结构、外部信任链接，让网站在免费自然搜索位获得靠前排名；前期投入人力，后期零点击成本。\n2. **SEM 搜索引擎营销（付费流量）**\n即 Google Ads，花钱买关键词广告位，带「Ad」标识优先展示，按点击扣费；投放就有曝光，停投立刻没流量，见效快但需持续预算。\n3. **品牌价值流量**\n靠口碑、线下宣传、老客沉淀，用户直接搜品牌名找你；不受竞价与自然排名波动影响，信任度高、转化最稳。",
           },
           {
-            heading: "SEO 在做什么",
+            heading: "什么是 SEO",
             body:
-              "三件事：**能被爬取**（技术可访问）、**能被理解**（标题、结构、语义）、**值得排名**（内容质量、体验、权威信号）。技术 SEO、内容 SEO、站外信号都服务于这三点。",
+              "**SEO** = **Search Engine Optimization**（搜索引擎优化）。简单说：免费优化网站与内容，让百度、谷歌等搜索引擎自然排名靠前——用户搜关键词时优先看到你，不靠付费竞价。目的：**免费获取搜索引擎自然流量**（不用每次点击花钱），提升曝光、引流、获客，最终带动咨询与成交。",
+          },
+          {
+            heading: "SEO 两大分类",
+            body:
+              "**站内 SEO（自己可控）**：标题与关键词、原创优质内容；页面结构、URL 命名、图片 alt、加载速度；**内链**（网站内部页面互相链接）。**站外 SEO（外部引流）**：**外链**（其他网站指向你的链接，提升权威度）；平台发文、社群引流、品牌曝光。站内打基础，站外建信任，两者配合。",
+          },
+          {
+            heading: "理解谷歌排名机制",
+            body:
+              "海外客户在谷歌搜「lipstick」，海量网站会按固定顺序排列。谷歌排名不看人脉，只看网站**综合得分**——分数越高越靠前，低分则很难被点击。先弄懂 [[seo/google-ranking|谷歌排名搜索机制]]，再动手优化，避免盲目改页面。",
+          },
+          {
+            heading: "关键词：站内 SEO 的根基",
+            body:
+              "谷歌排名的核心逻辑只有两点：**用户搜什么词**，以及**你的网站内容是否匹配这个需求**。站内 SEO 的根基就是搞定关键词——流量、询盘、成交都依托关键词产生。难点在于：你知道自己卖什么，但不确定用户到底搜什么、去哪里找真实搜索词？",
+          },
+          {
+            heading: "如何获取关键词",
+            body:
+              "**第一，谷歌自带免费词库**\n在搜索框输入关键词到一半，下拉联想词就是真实高频搜索；搜完后页面底部 **Related searches** 板块同理。\n\n**第二，对标竞品**\n看排名靠前的同行网站标题、产品文案、博客，提取有效英文词汇。\n\n**第三，B2B 与问答社区**\n在 Alibaba 国际站、Quora 等看采购方提问，例如 “where to buy private label lipstick”，可做成博客长尾内容。\n\n**第四，关键词工具**\n用 Ubersuggest、Ahrefs 等查搜索量与竞争度；新站优先选**低竞争长尾词**，再逐步打大词。",
           },
         ],
         takeaway:
-          "SEO = 让对的人，在搜索时找到你——靠结构、内容与体验，而不是堆砌关键词。",
+          "独立站要订单，先得被搜到、被点击——SEO 是零点击成本的长期获客方式；弄懂排名逻辑，从关键词调研做起。",
+      },
+      {
+        slug: "google-ranking",
+        title: "SEO 谷歌排名搜索机制",
+        excerpt:
+          "以「衣服批发」为例，拆解抓取、索引、匹配、打分与结果输出的完整流程。",
+        readMinutes: 15,
+        intro:
+          "用户搜「衣服批发」，搜索结果会按固定顺序排列——这不是随机的，而是谷歌搜索机制在起作用。输入关键词后，谷歌不会随机展示页面，整套排序分为**抓取 → 索引 → 检索匹配 → 核心排名算法打分 → 结果输出**五大流程。",
+        sections: [
+          {
+            heading: "前置流程：抓取与建立索引",
+            body:
+              "1. **爬虫抓取页面**\nGooglebot（谷歌爬虫）全网爬行网站，读取页面文字、图片 ALT、标题、分类、联系方式、批发价格、起订量等内容。针对「衣服批发」这类 B2B 词，爬虫会重点抓取供货、工厂、货源、一件代发等相关文本。若网站禁止爬虫、加载过慢、纯图片无文字，将无法进入索引池，用户搜不到。\n2. **存入索引数据库**\n爬虫抓取完成后，谷歌把页面拆分、标记关键词、存入巨型索引库，相当于谷歌的「线上图书目录」。只有进入索引的页面，才具备参与「衣服批发」排名的资格。",
+          },
+          {
+            heading: "检索匹配：初步筛选和归类",
+            body:
+              "用户输入「衣服批发」，谷歌先做语义匹配，过滤完全不相关的页面。\n\n**精准文字匹配**\n优先识别页面里完整出现「衣服批发」、拆分词「衣服」「批发」，以及同义词：服装货源、女装工厂批发、男装批量拿货、服饰供货等。\n\n**语义理解（NLP）**\n区分搜索意图：用户搜「衣服批发」是 **B2B 采购需求**，不是买单件零售。谷歌会过滤淘宝零售单品页，优先推送工厂、批发市场、货源网站。\n\n**地域匹配**\n若用户 IP 在广州，会优先展示广州服装批发、十三行、沙河服饰货源；海外用户则推跨境服装供应链站点。\n\n筛选完成后，上万条候选页面进入打分环节。",
+          },
+          {
+            heading: "核心：多维度权重打分",
+            body:
+              "候选页面按数百个排名因子综合计分，分数从高到低排列。核心权重分 4 大类：\n\n1. **页面内容相关性（基础分）**\n标题 Title、H1 是否包含「衣服批发」；正文是否讲清起批量、拿货价、工厂地址、款式、供货周期；是否有女装/童装/男装细分专区与原创货源介绍。页面全是零售穿搭、没有批发信息，会大幅降分。\n2. **网站权威度（最大权重）**\n越多高质量网站主动链接你的页面，可信度越高。服装行业媒体、批发市场官网、Alibaba 国际站等高质量外链，排名会碾压无外链小站；垃圾外链、灰产跳转则触发惩罚。域名运营多年的老站，比新站有基础权重优势。\n3. **用户体验信号（动态调整）**\n- **点击率 CTR**：标题吸引人（如「广州源头衣服批发，厂家直供」），点击多则提升排名\n- **停留时长与跳出率**：停留 3 分钟以上、低跳出率加分；1 秒关闭则降分\n- **交互行为**：查看报价、联系客服、下载批发清单等转化行为大幅提升排名\n4. **技术 SEO 基础（及格线）**\n移动端适配、加载速度、HTTPS、清晰结构、面包屑导航、图片 alt 标注「女装衣服批发」；大量广告弹窗影响浏览则扣分。",
+          },
+          {
+            heading: "特殊算法修正机制",
+            body:
+              "1. **反作弊算法（Spam）**\n堆砌关键词「衣服批发衣服批发低价厂家」、购买垃圾外链、站群互刷，会被判定作弊，直接移除靠前排名。\n2. **E-E-A-T 信任度（B2B 尤其重要）**\nExperience、Expertise、Authoritativeness、Trustworthiness——页面标注工厂地址、实体档口、营业执照、真实供货实拍，信任分更高；空白页、无联系方式、虚假货源信息排名靠后。\n3. **本地搜索算法（Local Pack）**\n搜「广州衣服批发」时，首页先展示地图商家，实体批发市场、线下工厂门店优先，独立官网次之。",
+          },
+          {
+            heading: "完整流程总结",
+            body:
+              "以「衣服批发」为例，完整链路如下：\n\n1. **谷歌爬虫抓取**全网服装站点，存入索引库\n2. **用户搜索**「衣服批发」，语义识别 B2B 采购意图，筛选相关页面\n3. **综合打分**：内容匹配度 + 外链权威 + 用户行为体验 + 技术达标\n4. **二次修正**：E-E-A-T、本地算法、反作弊算法调整排名\n5. **分数由高到低排序**，输出搜索结果——这就是我们看到的前后名次",
+          },
+        ],
+        takeaway:
+          "排名不是玄学：先进索引、再匹配意图、再多维打分、最后算法修正——内容、权威、体验、技术四条线同时达标，才能在「衣服批发」这类词上站稳。",
       },
       {
         slug: "why-seo",
@@ -565,25 +624,84 @@ const en: KnowledgeContent = {
     seo: [
       {
         slug: "what-is-seo",
-        title: "What Is SEO?",
-        excerpt: "Search Engine Optimization — being found and clicked in search results.",
-        readMinutes: 3,
+        title: "SEO — A Simple Introduction",
+        excerpt:
+          "Independent-site acquisition, Google’s three traffic paths, SEO basics, and the keyword foundation of on-site SEO.",
+        readMinutes: 12,
         intro:
-          "**SEO** stands for **Search Engine Optimization**: improving your site and content so it ranks and gets clicks in Google, Bing, and other search engines.",
+          "The point of building and running a Google-facing **independent site** is to **get qualified traffic, bring potential buyers in, and convert them into inquiries and orders**. Orders start with being seen and clicked. Overseas buyers look for products and suppliers mainly by searching keywords on Google (e.g. clothes wholesale). To stand out in crowded results, you need Google’s traffic system.",
         sections: [
           {
-            heading: "Full name · Search Engine Optimization",
+            heading: "Three ways to get traffic on Google",
             body:
-              "The goal is not to trick algorithms — it’s to make pages **clear, crawlable, and aligned with search intent** so engines can recommend them to the right users.",
+              "**① SEO — organic search (free)** Optimize content, structure, and trust signals so pages rank in free results; labor upfront, zero per-click cost later. **② SEM — paid search** Google Ads buys keyword placements with an “Ad” label; pay per click, fast visibility, stops when spend stops. **③ Brand traffic** Users search your brand directly from reputation and retention — highest trust, most stable conversions.",
           },
           {
-            heading: "What SEO actually does",
+            heading: "What is SEO",
             body:
-              "Three layers: **can be crawled** (technical access), **can be understood** (titles, structure, semantics), **deserves to rank** (quality, UX, authority). Technical SEO, content SEO, and off-site signals all serve these.",
+              "**SEO** = **Search Engine Optimization**. In short: improve your site and content so search engines rank you naturally when users search — without buying clicks. Goal: **free organic traffic**, more exposure, leads, and sales.",
+          },
+          {
+            heading: "Two types of SEO",
+            body:
+              "**On-site SEO (you control)**: titles, keywords, quality content; structure, URLs, image alt text, speed; **internal links** between your pages. **Off-site SEO**: **backlinks** from other sites; publishing on platforms, communities, brand mentions. On-site builds the base; off-site builds authority.",
+          },
+          {
+            heading: "How Google ranking works",
+            body:
+              "Search “lipstick” and sites appear in a fixed order. Google scores sites holistically — higher score, higher position. Learn [[seo/google-ranking|how Google search ranking works]] before optimizing blindly.",
+          },
+          {
+            heading: "Keywords: the base of on-site SEO",
+            body:
+              "Ranking boils down to two things: **what users search** and **whether your content matches**. Keywords are the foundation — traffic, inquiries, and orders all start there. The hard part: you know your product, but not always the exact words buyers type.",
+          },
+          {
+            heading: "How to find keywords",
+            body:
+              "**1. Google itself**: autocomplete suggestions; **Related searches** at the bottom of results. **2. Competitors**: titles, product copy, blogs from top-ranking sites. **3. B2B & Q&A**: Alibaba, Quora — buyer questions like “where to buy private label lipstick” make good long-tail content. **4. Tools**: Ubersuggest, Ahrefs for volume and difficulty; new sites should start with **low-competition long-tail** terms.",
           },
         ],
         takeaway:
-          "SEO = the right people finding you in search — through structure, content, and experience, not keyword stuffing.",
+          "Orders need visibility first — SEO is long-term, zero-click acquisition; start with how ranking works and keyword research.",
+      },
+      {
+        slug: "google-ranking",
+        title: "How Google Search Ranking Works",
+        excerpt:
+          "Using “clothes wholesale” as an example — crawl, index, match, score, output.",
+        readMinutes: 15,
+        intro:
+          "Search “clothes wholesale” and results appear in a fixed order — not random. Google runs **crawl → index → retrieval & match → ranking score → SERP output** before showing pages.",
+        sections: [
+          {
+            heading: "Prerequisite: crawl & index",
+            body:
+              "1. **Crawl**\nGooglebot reads text, alt tags, titles, MOQ, pricing, supply keywords. Block crawlers, slow loads, or image-only pages skip the index.\n2. **Index**\nPages are tokenized, keyword-tagged, and stored in Google’s index. Only indexed pages can rank for “clothes wholesale.”",
+          },
+          {
+            heading: "Retrieval & intent matching",
+            body:
+              "Google filters irrelevant pages first.\n\n**Exact & synonym match**\n“clothes wholesale”, split terms, apparel sourcing, factory bulk orders, etc.\n\n**Semantic intent (NLP)**\n“clothes wholesale” signals **B2B sourcing**, not retail — retail product pages drop out.\n\n**Geo match**\nGuangzhou IP may surface local wholesale markets; overseas users see cross-border suppliers.\n\nThousands of candidates then move to scoring.",
+          },
+          {
+            heading: "Core: multi-factor scoring",
+            body:
+              "Hundreds of signals roll into a score. Four pillars:\n\n1. **Content relevance**\nTitle/H1 match, wholesale details (MOQ, pricing, lead time), original category content — not retail-only pages.\n2. **Authority (largest weight)**\nQuality backlinks from industry media, marketplaces, B2B platforms; spam links penalize. Older domains carry baseline trust.\n3. **User experience signals**\n- **CTR**: compelling titles earn more clicks and rank boosts\n- **Dwell & bounce**: long visits help; instant exits hurt\n- **Interactions**: quotes, contact, downloads lift rankings\n4. **Technical baseline**\nMobile, speed, HTTPS, structure, alt text; intrusive ads hurt.",
+          },
+          {
+            heading: "Special algorithm layers",
+            body:
+              "1. **Anti-spam**\nKeyword stuffing, link schemes, PBNs → penalties.\n2. **E-E-A-T**\nReal address, licenses, photos build trust for B2B wholesale.\n3. **Local Pack**\n“Guangzhou clothes wholesale” may surface map listings before organic sites.",
+          },
+          {
+            heading: "End-to-end flow",
+            body:
+              "1. **Crawl & index** apparel sites\n2. **User searches** “clothes wholesale” → B2B intent filter\n3. **Score** content + authority + UX + tech\n4. **Adjust** with E-E-A-T, local, anti-spam\n5. **Sort by score** → the SERP you see",
+          },
+        ],
+        takeaway:
+          "Ranking is systematic: get indexed, match intent, score across content/authority/UX/tech, then algorithm corrections — all four lines must hold.",
       },
       {
         slug: "why-seo",

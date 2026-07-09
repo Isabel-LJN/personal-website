@@ -7,7 +7,7 @@ export const knowledgeArticlesByCategory: Record<
   readonly string[]
 > = {
   product: ["abc-sides", "saas", "prd"],
-  seo: ["what-is-seo", "why-seo", "seo-workflow"],
+  seo: ["what-is-seo", "google-ranking", "why-seo", "seo-workflow"],
   ai: ["llm-and-agent", "rag"],
 };
 
@@ -16,6 +16,7 @@ export type KnowledgeArticleSlug =
   | "saas"
   | "prd"
   | "what-is-seo"
+  | "google-ranking"
   | "why-seo"
   | "seo-workflow"
   | "llm-and-agent"

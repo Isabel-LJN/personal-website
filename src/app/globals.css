@@ -840,8 +840,58 @@
   }
 
   .knowledge-doc-section-body {
-    @apply mt-3 max-w-2xl text-[15px] leading-[1.8];
+    @apply mt-3 max-w-2xl text-[15px];
     color: var(--color-text-secondary);
+  }
+
+  .knowledge-doc-body {
+    @apply space-y-4;
+  }
+
+  .knowledge-doc-paragraph {
+    @apply leading-[1.85];
+  }
+
+  .knowledge-doc-subheading {
+    @apply mt-5 mb-1 text-[15px] font-bold leading-snug;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-ol {
+    @apply mt-2 space-y-5;
+  }
+
+  .knowledge-doc-ol-item {
+    @apply border-l-2 pl-4;
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  }
+
+  .knowledge-doc-ol-title {
+    @apply text-[15px] font-semibold leading-snug;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-ol-body {
+    @apply mt-2 leading-[1.85];
+    color: var(--color-text-secondary);
+  }
+
+  .knowledge-doc-ul {
+    @apply mt-2 list-disc space-y-2.5 pl-5 leading-[1.85];
+  }
+
+  .knowledge-doc-ul li::marker {
+    color: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  }
+
+  .knowledge-doc-inline-link {
+    @apply font-medium underline decoration-[var(--color-accent)]/50 underline-offset-[3px] transition-colors duration-150;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-inline-link:hover {
+    color: var(--color-text-secondary);
+    text-decoration-color: var(--color-accent);
   }
 
   @media (min-width: 1280px) {

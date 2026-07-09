@@ -88,12 +88,13 @@ function KnowledgeShellInner({ content, dict }: KnowledgeShellProps) {
       />
 
       <div className="knowledge-doc-main">
-        <KnowledgeArticlePanel
-          key={article.slug}
-          article={article}
-          readMinutesLabel={dict.knowledge.readMinutes}
-          takeawayLabel={dict.knowledge.takeawayLabel}
-        />
+          <KnowledgeArticlePanel
+            key={article.slug}
+            article={article}
+            readMinutesLabel={dict.knowledge.readMinutes}
+            takeawayLabel={dict.knowledge.takeawayLabel}
+            onArticleLink={navigateArticle}
+          />
       </div>
 
       <KnowledgeDocAside
