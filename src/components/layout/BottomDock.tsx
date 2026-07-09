@@ -15,12 +15,11 @@ import { localizedPath, stripLocale } from "@/i18n/config";
 import { useLocale } from "@/i18n/locale-context";
 
 const DOCK_POSITION_KEY = "isabel-dock-offset";
-const LONG_PRESS_MS = 480;
+const LONG_PRESS_MS = 200;
 const MOVE_CANCEL_PX = 10;
 
 function isActive(path: string, href: string): boolean {
   if (href === "/") return path === "/";
-  if (href === "/blog") return path === "/blog" || path.startsWith("/blog/");
   if (href === "/works") return path === "/works" || path.startsWith("/works/");
   if (href === "/knowledge")
     return path === "/knowledge" || path.startsWith("/knowledge/");
@@ -78,7 +77,6 @@ export function BottomDock() {
       localizedPath(locale, "/"),
       localizedPath(locale, "/about"),
       `${localizedPath(locale, "/knowledge")}?category=product&article=abc-sides`,
-      `${localizedPath(locale, "/blog")}?category=cs`,
       localizedPath(locale, "/works"),
       localizedPath(locale, "/contact"),
     ];
@@ -210,11 +208,9 @@ export function BottomDock() {
           <div className="flex items-center gap-0.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-1 [&::-webkit-scrollbar]:hidden">
             {tabs.map((item) => {
               const href =
-                item.href === "/blog"
-                  ? `${localizedPath(locale, "/blog")}?category=cs`
-                  : item.href === "/knowledge"
-                    ? `${localizedPath(locale, "/knowledge")}?category=product&article=abc-sides`
-                    : localizedPath(locale, item.href);
+                item.href === "/knowledge"
+                  ? `${localizedPath(locale, "/knowledge")}?category=product&article=abc-sides`
+                  : localizedPath(locale, item.href);
               const active = isActive(path, item.href);
 
               return (

@@ -153,7 +153,6 @@ export interface Dictionary {
     searchNoResults: string;
     searchLoading: string;
     searchHint: string;
-    searchBlog: string;
     searchWork: string;
     searchKnowledge: string;
     scrollToTop: string;
@@ -190,12 +189,6 @@ export interface Dictionary {
       giteeUrl: string;
       cta: string;
     };
-    writing: {
-      label: string;
-      title: string;
-      description: string;
-      cta: string;
-    };
     closing: {
       title: string;
       body: string;
@@ -210,18 +203,6 @@ export interface Dictionary {
     title: string;
     personal: PersonalProfile;
   };
-  blog: {
-    metaTitle: string;
-    metaDescription: string;
-    subtitle: string;
-    title: string;
-    description: string;
-    backToBlog: string;
-    filterLabel: string;
-    categories: { slug: "cs" | "seo" | "product"; label: string }[];
-    empty: string;
-    hiddenWords: string[];
-  };
   knowledge: {
     metaTitle: string;
     metaDescription: string;
@@ -231,6 +212,7 @@ export interface Dictionary {
     navLabel: string;
     topicsLabel: string;
     indexLabel: string;
+    onThisPageLabel: string;
     readMinutes: string;
     takeawayLabel: string;
     empty: string;

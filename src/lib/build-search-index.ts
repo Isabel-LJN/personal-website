@@ -1,8 +1,8 @@
-import { getBlogPosts } from "@/lib/data";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getAllKnowledgeArticles } from "@/i18n/knowledge-content";
+import { getAllKnowledgeArticles } from "@/lib/knowledge-data";
 import { localizedPath, type Locale } from "@/i18n/config";
-import { slugForDbCategory } from "@/lib/blog-categories";
 import type { SearchIndexItem } from "@/lib/search";
 
 function workHref(locale: Locale, slug: string): string {
@@ -13,29 +13,7 @@ function workHref(locale: Locale, slug: string): string {
 }
 
 export async function buildSearchIndex(locale: Locale): Promise<SearchIndexItem[]> {
-  const [posts, dict] = await Promise.all([
-    getBlogPosts({ locale }),
-    getDictionary(locale),
-  ]);
-
-  const categoryLabels = Object.fromEntries(
-    dict.blog.categories.map((c) => [c.slug, c.label])
-  );
-
-  const blogItems: SearchIndexItem[] = posts
-    .filter((post) => post.published)
-    .map((post) => {
-      const slug = slugForDbCategory(post.category);
-      return {
-        id: `blog-${post.slug}`,
-        kind: "blog" as const,
-        title: post.title,
-        excerpt: post.excerpt,
-        href: localizedPath(locale, `/blog/${post.slug}`),
-        tags: post.tags,
-        categoryLabel: slug ? categoryLabels[slug] : post.category,
-      };
-    });
+  const dict = await getDictionary(locale);
 
   const workItems: SearchIndexItem[] = dict.home.projects.items.map(
     (project) => ({
@@ -49,17 +27,28 @@ export async function buildSearchIndex(locale: Locale): Promise<SearchIndexItem[
     })
   );
 
-  const knowledgeItems: SearchIndexItem[] = getAllKnowledgeArticles(locale).map(
-    ({ category, article }) => ({
-      id: `knowledge-${category.slug}-${article.slug}`,
-      kind: "knowledge" as const,
-      title: article.title,
-      excerpt: article.excerpt,
-      href: `${localizedPath(locale, "/knowledge")}?category=${category.slug}&article=${article.slug}`,
-      tags: [category.label],
-      categoryLabel: category.label,
-    })
-  );
+  const knowledgeItems: SearchIndexItem[] = (
+    await getAllKnowledgeArticles(locale)
+  ).map(({ category, article }) => ({
+    id: `knowledge-${category.slug}-${article.slug}`,
+    kind: "knowledge" as const,
+    title: article.title,
+    excerpt: article.excerpt,
+    href: `${localizedPath(locale, "/knowledge")}?category=${category.slug}&article=${article.slug}`,
+    tags: [category.label],
+    categoryLabel: category.label,
+  }));
 
-  return [...blogItems, ...workItems, ...knowledgeItems];
+  return [...workItems, ...knowledgeItems];
 }
+
+export const getSearchIndex = cache(async (locale: Locale) => {
+  if (process.env.NODE_ENV === "development") {
+    return buildSearchIndex(locale);
+  }
+  return unstable_cache(
+    () => buildSearchIndex(locale),
+    ["search-index", locale, "2025-07-09"],
+    { revalidate: 300, tags: ["search", "knowledge", "2025-07-09"] }
+  )();
+});

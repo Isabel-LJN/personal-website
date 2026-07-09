@@ -94,3 +94,117 @@ model Stat {
 
   @@index([order])
 }
+
+// ─── Knowledge base (CMS-style, locale-aware) ─────────────────────────────
+
+model KnowledgeCategory {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  accent    String   @default("#7b5cff")
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  i18n     KnowledgeCategoryI18n[]
+  articles KnowledgeArticle[]
+
+  @@index([published, sortOrder])
+}
+
+model KnowledgeCategoryI18n {
+  id          String @id @default(cuid())
+  categoryId  String
+  locale      String
+  label       String
+  description String @db.Text
+
+  category KnowledgeCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@index([locale])
+}
+
+model KnowledgeArticle {
+  id          String   @id @default(cuid())
+  categoryId  String
+  slug        String
+  readMinutes Int      @default(5)
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category KnowledgeCategory          @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  i18n     KnowledgeArticleI18n[]
+  sections KnowledgeArticleSection[]
+  callouts KnowledgeArticleCallout[]
+
+  @@unique([categoryId, slug])
+  @@index([published, sortOrder])
+}
+
+model KnowledgeArticleI18n {
+  id        String @id @default(cuid())
+  articleId String
+  locale    String
+  title     String
+  excerpt   String @db.Text
+  intro     String @db.Text
+  takeaway  String @db.Text
+
+  article KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, locale])
+  @@index([locale])
+}
+
+model KnowledgeArticleSection {
+  id        String @id @default(cuid())
+  articleId String
+  sortOrder Int    @default(0)
+
+  article KnowledgeArticle                @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  i18n    KnowledgeArticleSectionI18n[]
+
+  @@index([articleId, sortOrder])
+}
+
+model KnowledgeArticleSectionI18n {
+  id        String @id @default(cuid())
+  sectionId String
+  locale    String
+  heading   String
+  body      String @db.Text
+
+  section KnowledgeArticleSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([sectionId, locale])
+}
+
+model KnowledgeArticleCallout {
+  id        String @id @default(cuid())
+  articleId String
+  calloutKey String
+  accent    String
+  sortOrder Int    @default(0)
+
+  article KnowledgeArticle                @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  i18n    KnowledgeArticleCalloutI18n[]
+
+  @@unique([articleId, calloutKey])
+  @@index([articleId, sortOrder])
+}
+
+model KnowledgeArticleCalloutI18n {
+  id              String @id @default(cuid())
+  calloutRecordId String
+  locale          String
+  badge           String
+  title           String
+  body            String @db.Text
+
+  callout KnowledgeArticleCallout @relation(fields: [calloutRecordId], references: [id], onDelete: Cascade)
+
+  @@unique([calloutRecordId, locale])
+}

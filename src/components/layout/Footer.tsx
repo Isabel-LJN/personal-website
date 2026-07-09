@@ -27,9 +27,6 @@ export function Footer({ locale, dict }: FooterProps) {
 
   function linkHref(item: FooterLink) {
     if (item.external) return item.href;
-    if (item.href === "/blog") {
-      return `${localizedPath(locale, "/blog")}?category=cs`;
-    }
     return localizedPath(locale, item.href);
   }
 

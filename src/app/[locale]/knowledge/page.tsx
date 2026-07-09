@@ -8,7 +8,7 @@ import {
   buildSiteConfig,
 } from "@/lib/seo";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getKnowledgeContent } from "@/i18n/knowledge-content";
+import { getKnowledgeContent } from "@/lib/knowledge-data";
 import { localizedPath, type LocaleParams } from "@/i18n/config";
 import { isValidLocale } from "@/i18n/config";
 import {
@@ -17,6 +17,8 @@ import {
   resolveKnowledgeArticleSlug,
   defaultKnowledgeArticle,
 } from "@/lib/knowledge";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -27,9 +29,11 @@ export async function generateMetadata({
 }) {
   const { locale: localeParam } = await params;
   if (!isValidLocale(localeParam)) return {};
-  const dict = await getDictionary(localeParam);
   const { category, article } = await searchParams;
-  const content = getKnowledgeContent(localeParam);
+  const [dict, content] = await Promise.all([
+    getDictionary(localeParam),
+    getKnowledgeContent(localeParam),
+  ]);
 
   const categorySlug =
     resolveKnowledgeCategorySlug(category) ?? knowledgeCategorySlugs[0];
@@ -40,9 +44,6 @@ export async function generateMetadata({
   const activeArticle = content.articles[categorySlug].find(
     (a) => a.slug === articleSlug
   );
-  const catLabel =
-    content.categories.find((c) => c.slug === categorySlug)?.label ??
-    dict.knowledge.subtitle;
 
   return createMetadata({
     locale: localeParam,
@@ -67,7 +68,10 @@ export default async function KnowledgePage({
 
   const { category, article } = await searchParams;
   const categorySlug = resolveKnowledgeCategorySlug(category);
-  const dict = await getDictionary(localeParam);
+  const [dict, content] = await Promise.all([
+    getDictionary(localeParam),
+    getKnowledgeContent(localeParam),
+  ]);
   const site = buildSiteConfig(dict.meta);
 
   if (!categorySlug) {
@@ -99,10 +103,10 @@ export default async function KnowledgePage({
         ])}
       />
 
-      <section className="knowledge-page pt-6 pb-24 sm:pt-8 lg:pb-32">
+      <section className="knowledge-page pt-4 pb-24 sm:pt-6 lg:pb-32">
         <div className="editorial-container">
           <Suspense fallback={<div className="h-[28rem] animate-pulse rounded-2xl bg-[var(--color-surface)]/50" />}>
-            <KnowledgeShell locale={localeParam} dict={dict} />
+            <KnowledgeShell content={content} dict={dict} />
           </Suspense>
         </div>
       </section>

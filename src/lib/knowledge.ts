@@ -1,4 +1,4 @@
-export const knowledgeCategorySlugs = ["product", "growth", "seo"] as const;
+export const knowledgeCategorySlugs = ["product", "seo", "ai"] as const;
 
 export type KnowledgeCategorySlug = (typeof knowledgeCategorySlugs)[number];
 
@@ -6,17 +6,20 @@ export const knowledgeArticlesByCategory: Record<
   KnowledgeCategorySlug,
   readonly string[]
 > = {
-  product: ["abc-sides", "pm-toolkit", "user-journey"],
-  growth: ["north-star-metric"],
-  seo: ["search-intent"],
+  product: ["abc-sides", "saas", "prd"],
+  seo: ["what-is-seo", "why-seo", "seo-workflow"],
+  ai: ["llm-and-agent", "rag"],
 };
 
 export type KnowledgeArticleSlug =
   | "abc-sides"
-  | "pm-toolkit"
-  | "user-journey"
-  | "north-star-metric"
-  | "search-intent";
+  | "saas"
+  | "prd"
+  | "what-is-seo"
+  | "why-seo"
+  | "seo-workflow"
+  | "llm-and-agent"
+  | "rag";
 
 export function isKnowledgeCategorySlug(
   value: string | null | undefined

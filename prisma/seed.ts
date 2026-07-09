@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { seedKnowledge } from "./seed-knowledge";
 
 const prisma = new PrismaClient();
 
@@ -189,6 +190,8 @@ async function main() {
       },
     ],
   });
+
+  await seedKnowledge(prisma);
 
   console.log("✅ Database seeded successfully");
 }

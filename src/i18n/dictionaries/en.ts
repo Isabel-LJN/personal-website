@@ -13,8 +13,7 @@ const en: Dictionary = {
   },
   nav: [
     { label: "Profile", href: "/about" },
-    { label: "Knowledge", href: "/knowledge" },
-    { label: "Writing", href: "/blog" },
+    { label: "Notes", href: "/knowledge" },
   ],
   common: {
     readMore: "Read more",
@@ -32,14 +31,13 @@ const en: Dictionary = {
     website: "Website",
     work: "Work",
     dockCta: "Contact",
-    searchPlaceholder: "Search posts & projects…",
-    searchEmpty: "Type to search posts and projects",
+    searchPlaceholder: "Search notes & projects…",
+    searchEmpty: "Type to search notes and projects",
     searchNoResults: "No results found",
     searchLoading: "Loading…",
     searchHint: "↑↓ navigate · Enter open · Esc close",
-    searchBlog: "Post",
     searchWork: "Project",
-    searchKnowledge: "Knowledge",
+    searchKnowledge: "Notes",
     scrollToTop: "Back to top",
   },
   intro: {
@@ -129,13 +127,6 @@ const en: Dictionary = {
       giteeLabel: "gitee.com/ljnsixsixsix",
       giteeUrl: "https://gitee.com/ljnsixsixsix",
       cta: "Visit Gitee profile",
-    },
-    writing: {
-      label: "Writing",
-      title: "Recent notes",
-      description:
-        "Longer essays on search, systems, and building products — updated when there's something worth saying.",
-      cta: "All articles",
     },
     closing: {
       title: "Working on something?",
@@ -544,42 +535,25 @@ const en: Dictionary = {
       },
     },
   },
-  blog: {
-    metaTitle: "Writing",
-    metaDescription:
-      "Essays and notes on computer science, SEO, and product management.",
-    subtitle: "Writing",
-    title: "Notes & essays",
-    description:
-      "Three lanes of writing — systems, search, and product — pick a lane below.",
-    backToBlog: "Back to writing",
-    filterLabel: "Topic",
-    categories: [
-      { slug: "cs", label: "Computer Science" },
-      { slug: "seo", label: "SEO" },
-      { slug: "product", label: "Product" },
-    ],
-    empty: "Nothing published in this lane yet.",
-    hiddenWords: ["Systems", "Search", "Product", "Notes"],
-  },
   knowledge: {
-    metaTitle: "Knowledge",
+    metaTitle: "Notes",
     metaDescription:
-      "Concept notes on product, growth, and SEO — browse left, read right.",
-    subtitle: "Knowledge",
+      "Concept notes on product, SEO, and AI — sidebar navigation, focused reading.",
+    subtitle: "Notes",
     title: "Concepts, clarified",
     description:
-      "Pick a topic above, an entry on the left, read on the right — like flipping through a manual.",
-    navLabel: "Knowledge index",
+      "Pick an entry on the left, read in the center — like browsing a docs site.",
+    navLabel: "Sidebar navigation",
     topicsLabel: "Topic",
     indexLabel: "In this topic",
+    onThisPageLabel: "On this page",
     readMinutes: "min read",
     takeawayLabel: "Takeaway",
     empty: "Nothing in this topic yet.",
   },
   works: {
     metaTitle: "Work",
-    metaDescription: "Projects in progress — tools, knowledge base, and experiments.",
+    metaDescription: "Projects in progress — tools, notes, and experiments.",
     subtitle: "Work",
     title: "Things I'm building",
     description: "Three ongoing projects. Open a card for the full case study.",

@@ -35,6 +35,8 @@ type KnowledgeContent = {
   articles: Record<KnowledgeCategorySlug, KnowledgeArticle[]>;
 };
 
+export type { KnowledgeContent };
+
 const zh: KnowledgeContent = {
   categories: [
     {
@@ -44,16 +46,16 @@ const zh: KnowledgeContent = {
       accent: "#7b5cff",
     },
     {
-      slug: "growth",
-      label: "增长",
-      description: "指标、漏斗与北极星，增长不是玄学。",
-      accent: "#2e6bff",
-    },
-    {
       slug: "seo",
       label: "SEO",
       description: "搜索意图、内容与可见性。",
       accent: "#d55559",
+    },
+    {
+      slug: "ai",
+      label: "AI",
+      description: "大模型、Agent 与落地方式。",
+      accent: "#2e6bff",
     },
   ],
   articles: {
@@ -113,148 +115,253 @@ const zh: KnowledgeContent = {
           "下次写 PRD 时，先问一句：这篇需求主要服务哪一端？再谈页面与流程，讨论会清晰很多。",
       },
       {
-        slug: "pm-toolkit",
-        title: "产品经理常用工作工具",
+        slug: "saas",
+        title: "SaaS 是什么",
         excerpt:
-          "从需求文档到原型、排期与数据——日常协作里真正离不开的那些。",
+          "Software as a Service——软件即服务，订阅制、云端交付的产品形态。",
         readMinutes: 5,
         intro:
-          "产品经理的产出物很多是「对齐工具」：让团队对**要做什么、为什么做、怎么验收**有共同语言。下面按工作流梳理常用工具，不必全用，但要知道每类解决什么问题。",
+          "做产品或看商业报道时，**SaaS** 出现频率极高。它描述的不只是「软件放云上」，而是一整套**怎么卖、怎么交付、怎么续费**的商业与产品逻辑。",
         sections: [
           {
-            heading: "需求与文档",
+            heading: "英文全称 · Software as a Service",
             body:
-              "**Notion / 飞书文档 / Confluence** 用来写 PRD、会议纪要、版本记录。关键是结构稳定：背景、目标、范围、验收标准、排期——同事打开就知道去哪找信息。",
+              "**SaaS** 是 **Software as a Service** 的缩写，中文常译作**软件即服务**。意思是：用户不再一次性买断安装包，而是通过**订阅**使用厂商在云端维护的软件——打开浏览器或客户端即可用，升级、备份、扩容主要由服务商负责。",
           },
           {
-            heading: "原型与视觉协作",
+            heading: "和传统软件有什么不同",
             body:
-              "**Figma / 即时设计** 做线框与高保真原型，方便和设计、开发对齐交互与状态。**Miro / FigJam** 适合工作坊：用户旅程、脑暴、优先级矩阵。",
+              "传统软件像「买一张光盘装在自己电脑上」：一次性付费、自己维护服务器与版本。SaaS 像「按月租一套已经装好的系统」：**低门槛试用、持续更新、按席位/用量计费**。对产品经理而言，这意味着从「卖 license」转向「卖持续价值与留存」。",
           },
           {
-            heading: "排期与研发协同",
+            heading: "产品经理要关心的 SaaS 指标",
             body:
-              "**Jira / Linear / 飞书项目 / Tapd** 管理迭代与任务状态。产品要会写清楚 Story 的 acceptance criteria，而不是只丢一句「做个功能」。",
+              "常见关注 **MRR/ARR**（经常性收入）、**Churn**（流失率）、**NRR**（净收入留存）、**LTV/CAC**。功能迭代不仅要问「好不好用」，还要问「是否提高续费与扩展席位」。免费试用、Freemium、按年付折扣都是 SaaS 里常见的增长杠杆。",
           },
           {
-            heading: "数据与验证",
+            heading: "你每天都在用的 SaaS",
             body:
-              "**Mixpanel / 神策 / GA** 看行为漏斗与留存；**Hotjar 类热力图** 辅助理解卡点。上线前后用数据验证假设，比争论「我觉得」更有效。",
+              "Notion、Figma、飞书、Slack、Zoom、各类 CRM/ERP 云端版——本质都是 SaaS。B 端 SaaS 强调工作流与协作；C 端订阅（如 Spotify、Netflix）有时也被称为「订阅服务」，和 B2B SaaS 在计费逻辑上相通，但 buyer 与决策链不同。",
           },
         ],
         callouts: [
           {
-            id: "think",
-            badge: "想清楚",
-            title: "文档 & 白板",
-            body: "PRD、流程图、优先级——对齐「做什么」",
+            id: "software",
+            badge: "Software",
+            title: "软件本体",
+            body: "功能、体验、可靠性——用户为什么愿意付订阅费",
             accent: "#7b5cff",
           },
           {
-            id: "show",
-            badge: "画出来",
-            title: "Figma 等",
-            body: "原型与交互状态——对齐「长什么样」",
+            id: "as-a-service",
+            badge: "as a Service",
+            title: "服务化交付",
+            body: "云端部署、持续更新、客服与 SLA——卖的是长期服务",
             accent: "#2e6bff",
           },
           {
-            id: "ship",
-            badge: "推落地",
-            title: "Jira / 项目工具",
-            body: "迭代、任务、验收——对齐「何时完成」",
+            id: "subscription",
+            badge: "订阅",
+            title: "Subscription",
+            body: "月付/年付、席位、用量——商业模式决定产品节奏",
             accent: "#d55559",
           },
         ],
         takeaway:
-          "工具只是载体，核心是：**每个阶段都有可分享的 artifact**，减少口头传递造成的信息损耗。",
+          "记住全称 **Software as a Service**：SaaS 不只是技术架构，更是「持续交付价值、让用户愿意一直付费」的产品与商业模型。",
       },
       {
-        slug: "user-journey",
-        title: "用户旅程图怎么画？",
+        slug: "prd",
+        title: "PRD 是什么，怎么写",
         excerpt:
-          "把「用户从哪来、卡在哪、为什么离开」画成一张可讨论的地形图。",
-        readMinutes: 5,
+          "Product Requirements Document——产品需求文档，对齐「做什么、为什么、怎么验收」的协作底稿。",
+        readMinutes: 6,
         intro:
-          "用户旅程图（User Journey Map）不是花哨的 PPT 装饰，而是把**触点、情绪与痛点**对齐的团队共识工具。",
+          "研发开工前，产品最常交出的文档就是 **PRD**。它不是越长越好，而是让设计、开发、测试、运营在**同一份文本里**找到答案：要解决什么问题、边界在哪、怎样算做完。",
         sections: [
           {
-            heading: "先选一条真实路径",
+            heading: "英文全称 · Product Requirements Document",
             body:
-              "从「新用户首次完成核心行为」这类高价值路径入手，比试图覆盖所有场景更有效。例如：注册 → 浏览 → 加购 → 支付 → 复购。",
+              "**PRD** 是 **Product Requirements Document** 的缩写，中文叫**产品需求文档**。它描述的是**产品层面**的需求：用户场景、功能范围、业务规则与验收标准——而不是技术实现细节（那些通常在技术方案 / API 文档里）。好的 PRD 是「可执行的共识」，不是想法随笔。",
           },
           {
-            heading: "每一格写什么",
+            heading: "PRD 解决什么问题",
             body:
-              "阶段（Stage）、用户行为（Actions）、触点（Touchpoints）、想法与情绪（Thoughts & Feelings）、机会点（Opportunities）。不必每格都填满，但**情绪曲线**最值得团队一起争论。",
+              "减少口头传递造成的理解偏差；给排期与拆任务提供依据；让测试有明确的 acceptance criteria；也为后续迭代留下**版本记录**。PRD 读者通常是设计、前端/后端、QA、运营——写之前先想：他们各自需要从文档里拿走什么信息？",
           },
           {
-            heading: "画完怎么用",
+            heading: "推荐结构（由浅入深）",
             body:
-              "旅程图应指向可执行的 backlog：某个阶段情绪骤降，对应的是加载慢、文案误导还是支付失败？好旅程图会自然引出优先级，而不是挂在墙上吃灰。",
+              "1. **背景与目标**：为什么做、成功指标是什么；2. **用户与场景**：谁在用、在什么情况下用；3. **范围**：本期做 / 不做（Out of scope 同样重要）；4. **功能说明**：流程、状态、异常与边界；5. **验收标准**：可测试、可判断完成；6. **排期与依赖**：里程碑、上下游、风险。小需求可合并章节，但**目标、范围、验收**不建议省略。",
+          },
+          {
+            heading: "怎么写才好用",
+            body:
+              "用**用户故事**或场景开头（「作为…我希望…以便…」），再补规则与原型链接。**一条需求对应一条验收**，避免「体验更好」「尽量流畅」这类无法验证的描述。配流程图或 Figma 链接，比大段 prose 更有效。版本号、变更记录、评审结论写清楚——PRD 是活文档，会随讨论更新。",
+          },
+          {
+            heading: "常见误区",
+            body:
+              "把 PRD 写成技术方案（接口字段、表结构应另文档）；堆满形容词却没有验收标准；范围蔓延——每个「顺便做一下」都应回到目标是否仍成立。另一个极端是过于简略，开发只能猜，返工反而更多。",
+          },
+        ],
+        callouts: [
+          {
+            id: "product",
+            badge: "Product",
+            title: "产品视角",
+            body: "场景、价值、规则——写「要什么」而不是「怎么实现」",
+            accent: "#7b5cff",
+          },
+          {
+            id: "requirements",
+            badge: "Requirements",
+            title: "需求条目",
+            body: "功能点 + 异常 + 验收——每条都可测试、可排期",
+            accent: "#2e6bff",
+          },
+          {
+            id: "document",
+            badge: "Document",
+            title: "文档协作",
+            body: "版本、评审、变更记录——团队对齐的单一事实来源",
+            accent: "#d55559",
           },
         ],
         takeaway:
-          "旅程图的价值在于让产品、设计、运营用同一张地图说话——用户不是抽象数字，而是一条条会卡住的路径。",
-      },
-    ],
-    growth: [
-      {
-        slug: "north-star-metric",
-        title: "北极星指标是什么？",
-        excerpt:
-          "全公司对齐的「唯一重要数字」，指引方向而不是替代思考。",
-        readMinutes: 4,
-        intro:
-          "北极星指标（North Star Metric）回答一个问题：**如果我们只能优化一个数字，哪个最能代表用户从产品中获得的 value？**",
-        sections: [
-          {
-            heading: "好的北极星长什么样",
-            body:
-              "可衡量、与核心价值强相关、能反映用户是否「真正用起来」。例如：Spotify 的「消费时长」、Airbnb 的「预订间夜数」。避免 vanity metric（虚荣指标）如单纯 DAU，除非 DAU 本身等于价值。",
-          },
-          {
-            heading: "和 OKR 的关系",
-            body:
-              "北极星是方向罗盘，OKR 是阶段性战役。一个季度可以围绕北极星拆解多个 Key Result，但不应每季度换一个北极星，否则团队会失去长期记忆。",
-          },
-        ],
-        takeaway:
-          "定北极星不是数学问题，是战略问题：我们究竟希望用户在我们这里**成功**到什么状态？",
+          "PRD = **Product Requirements Document**：用背景、范围、验收把「做什么」写清楚，比篇幅更重要的是**让读的人能开工、能测试、能复盘**。",
       },
     ],
     seo: [
       {
-        slug: "search-intent",
-        title: "搜索意图的四种类型",
-        excerpt:
-          "搞懂用户为什么搜，比堆关键词更能带来有效流量。",
-        readMinutes: 4,
+        slug: "what-is-seo",
+        title: "SEO 是什么",
+        excerpt: "Search Engine Optimization——让内容在搜索引擎里被找到、被点击。",
+        readMinutes: 3,
         intro:
-          "同样的关键词，背后可能是完全不同的意图。内容匹配意图，排名与转化才会同时改善。",
+          "**SEO** 是 **Search Engine Optimization**（搜索引擎优化）的缩写：通过优化网站与内容，提升在 Google、百度等搜索结果中的**可见度与点击**。",
         sections: [
           {
-            heading: "Informational · 信息型",
+            heading: "英文全称 · Search Engine Optimization",
             body:
-              "用户想了解某个概念或方法，如「什么是 Core Web Vitals」。适合教程、百科、深度指南。",
+              "直译即**搜索引擎优化**。目标不是「骗过算法」，而是让页面**结构清晰、内容匹配搜索意图**，使搜索引擎能正确理解并推荐给你的目标用户。",
           },
           {
-            heading: "Navigational · 导航型",
+            heading: "SEO 在做什么",
             body:
-              "用户想找特定品牌或站点，如「Isabel 博客」。确保品牌词 SERP 由官方页面占据。",
-          },
-          {
-            heading: "Commercial · 商业调研型",
-            body:
-              "用户在比较方案，如「Notion vs Obsidian」。适合对比文、评测与清单类内容。",
-          },
-          {
-            heading: "Transactional · 交易型",
-            body:
-              "用户准备行动，如「SEO 顾问 价格」。落地页与 CTA 应直接、清晰。",
+              "三件事：**能被爬取**（技术可访问）、**能被理解**（标题、结构、语义）、**值得排名**（内容质量、体验、权威信号）。技术 SEO、内容 SEO、站外信号都服务于这三点。",
           },
         ],
         takeaway:
-          "写内容前先标注意图类型：同一主题，信息型与交易型文章的标题、结构、CTA 应完全不同。",
+          "SEO = 让对的人，在搜索时找到你——靠结构、内容与体验，而不是堆砌关键词。",
+      },
+      {
+        slug: "why-seo",
+        title: "为什么需要 SEO",
+        excerpt: "主动搜索的流量，成本低、意图强、复利长。",
+        readMinutes: 3,
+        intro:
+          "付费广告停投即停流；SEO 做的是**可持续的有机曝光**。用户带着问题来搜，比被动刷到广告更接近真实需求。",
+        sections: [
+          {
+            heading: "搜索仍是主动需求入口",
+            body:
+              "买工具、学概念、找方案——很多人第一步是搜索。排在前面意味着**零点击成本**的曝光；不在结果里，等于对这批用户不可见。",
+          },
+          {
+            heading: "复利与信任",
+            body:
+              "一篇优质内容可以持续带来流量；排名随时间积累**域名与主题权威**。相比单次投放，SEO 是慢热但可沉淀的资产。",
+          },
+          {
+            heading: "不做会怎样",
+            body:
+              "竞品占位、品牌词被第三方截流、产品功能无人发现。SEO 不是唯一渠道，但忽略搜索等于主动放弃最精准的免费流量池之一。",
+          },
+        ],
+        takeaway: "需要 SEO，因为用户在搜——你不出现，需求就流向别人。",
+      },
+      {
+        slug: "seo-workflow",
+        title: "SEO 的工作流程",
+        excerpt: "调研 → 优化 → 监测，循环迭代。",
+        readMinutes: 3,
+        intro:
+          "SEO 不是一次性改 meta，而是一套**持续循环**：先搞清楚搜什么、再改站点、最后用数据验证。",
+        sections: [
+          {
+            heading: "1. 调研",
+            body:
+              "定目标关键词与**搜索意图**（信息型 / 交易型等）；看竞品 SERP、现有排名与流量缺口；列优先级——先打能赢、值得赢的词。",
+          },
+          {
+            heading: "2. 优化",
+            body:
+              "**技术**：可爬取、速度、结构化数据、移动端；**内容**：标题、正文、内链匹配意图；**站外**：合理的外链与品牌提及。按页面或主题簇推进，而非零散改 tag。",
+          },
+          {
+            heading: "3. 监测",
+            body:
+              "跟踪排名、点击、展示（Search Console 等）；看落地页停留与转化；根据数据调整选题与页面。SEO 效果有延迟，至少按**月**复盘，而非按天焦虑。",
+          },
+        ],
+        takeaway: "调研定方向，优化落地，监测闭环——SEO 是循环，不是一锤子买卖。",
+      },
+    ],
+    ai: [
+      {
+        slug: "llm-and-agent",
+        title: "LLM 和 AI Agent 的关系",
+        excerpt: "大模型负责理解与生成，Agent 负责规划、调用工具、完成任务。",
+        readMinutes: 4,
+        intro:
+          "**LLM**（Large Language Model，大语言模型）和 **AI Agent** 常被一起提，但角色不同：前者是「大脑」，后者是「能行动的系统」。",
+        sections: [
+          {
+            heading: "LLM 是什么",
+            body:
+              "**LLM** 即 **Large Language Model**：在海量文本上训练出的模型，擅长理解自然语言、生成文本、推理与总结。单独使用时，它只能**输出文字**——不能直接查数据库、发邮件或改文件。",
+          },
+          {
+            heading: "AI Agent 是什么",
+            body:
+              "**Agent** 在 LLM 之上加了**目标、规划与工具**：把任务拆步、决定调用哪个 API/脚本、根据结果继续下一步，直到完成目标。ChatGPT 的插件、Cursor 的编码 Agent 都属于这一层。",
+          },
+          {
+            heading: "二者关系",
+            body:
+              "LLM 提供**语言理解与决策**；Agent 提供**循环执行与外部世界交互**。没有 LLM，Agent 难以理解复杂指令；没有 Agent，LLM 只是聊天框，难以独立完成多步任务。",
+          },
+        ],
+        takeaway:
+          "LLM 会思考与表达，Agent 会动手与迭代——产品落地通常是「LLM + 工具 + 流程」。",
+      },
+      {
+        slug: "rag",
+        title: "RAG 是什么",
+        excerpt: "Retrieval-Augmented Generation——先检索，再生成，补上 LLM 的知识缺口。",
+        readMinutes: 3,
+        intro:
+          "LLM 的训练数据有截止时间，也不包含你的私有文档。**RAG** 用检索把相关内容塞进上下文，再让模型回答。",
+        sections: [
+          {
+            heading: "英文全称 · Retrieval-Augmented Generation",
+            body:
+              "**RAG** 即**检索增强生成**：先从知识库（向量库、文档集）**检索**与问题相关的片段，再把这些片段作为上下文，让 LLM **生成**答案。",
+          },
+          {
+            heading: "解决什么问题",
+            body:
+              "减少**幻觉**（胡编事实）；接入**最新或内部资料**（产品文档、笔记、工单）；答案可**溯源**到具体段落，便于核对。",
+          },
+          {
+            heading: "基本流程",
+            body:
+              "文档切块 → 向量化入库 → 用户提问 → 检索 Top-K 相关块 → 拼进 Prompt → LLM 生成回答。Agent 场景里，RAG 常作为「查资料」这一步被反复调用。",
+          },
+        ],
+        takeaway:
+          "RAG = 先查再答；让 LLM 在你的数据上说话，而不是只靠训练记忆。",
       },
     ],
   },
@@ -269,16 +376,16 @@ const en: KnowledgeContent = {
       accent: "#7b5cff",
     },
     {
-      slug: "growth",
-      label: "Growth",
-      description: "Metrics, funnels, and north stars — growth without guesswork.",
-      accent: "#2e6bff",
-    },
-    {
       slug: "seo",
       label: "SEO",
       description: "Search intent, content, and visibility.",
       accent: "#d55559",
+    },
+    {
+      slug: "ai",
+      label: "AI",
+      description: "LLMs, agents, and how they ship in products.",
+      accent: "#2e6bff",
     },
   ],
   articles: {
@@ -338,177 +445,259 @@ const en: KnowledgeContent = {
           "Next time you draft a PRD, ask first: which side does this mainly serve? Pages and flows get clearer immediately.",
       },
       {
-        slug: "pm-toolkit",
-        title: "Essential PM Tools",
+        slug: "saas",
+        title: "What Is SaaS?",
         excerpt:
-          "From specs to prototypes, sprints, and analytics — what product managers actually reach for daily.",
+          "Software as a Service — subscription software delivered in the cloud.",
         readMinutes: 5,
         intro:
-          "Most PM output is **alignment tooling**: shared language for **what to build, why, and how to accept it**. Here’s a workflow-oriented map — you don’t need every tool, but you should know what each category solves.",
+          "**SaaS** shows up everywhere in product and business news. It describes not only “software in the cloud,” but a full model for **how you sell, deliver, and renew**.",
         sections: [
           {
-            heading: "Specs & documentation",
+            heading: "Full name · Software as a Service",
             body:
-              "**Notion / Confluence / Lark Docs** for PRDs, meeting notes, and release logs. Stable structure matters: context, goals, scope, acceptance criteria, timeline — so teammates know where to look.",
+              "**SaaS** stands for **Software as a Service**. Users don’t buy a one-time install disk — they **subscribe** to software the vendor hosts and maintains in the cloud. Open a browser or app and use it; upgrades, backups, and scaling are largely the provider’s job.",
           },
           {
-            heading: "Prototypes & visual collaboration",
+            heading: "How it differs from traditional software",
             body:
-              "**Figma** (or similar) for wireframes and high-fidelity flows.**Miro / FigJam** for workshops: journeys, brainstorms, priority matrices.",
+              "Traditional software is “buy a license, install on your machine, maintain it yourself.” SaaS is “rent a ready system monthly”: **low-friction trials, continuous updates, per-seat or usage billing**. For PMs, the shift is from selling licenses to selling **ongoing value and retention**.",
           },
           {
-            heading: "Delivery & engineering sync",
+            heading: "Metrics PMs should know",
             body:
-              "**Jira / Linear / Tapd** for iterations and task state. PMs should write clear acceptance criteria — not just “build the feature.”",
+              "Watch **MRR/ARR**, **churn**, **NRR**, **LTV/CAC**. Every feature ask should link to usage, expansion, or renewal — not only usability. Free trials, freemium, and annual discounts are common SaaS growth levers.",
           },
           {
-            heading: "Data & validation",
+            heading: "SaaS you already use",
             body:
-              "**Mixpanel / Amplitude / GA** for funnels and retention; heatmaps for friction. Validate hypotheses with data before debating opinions.",
+              "Notion, Figma, Slack, Zoom, cloud CRM/ERP — all SaaS. B2B SaaS optimizes workflows and collaboration; consumer subscriptions (Spotify, Netflix) share billing logic but differ in buyer and decision chain.",
           },
         ],
         callouts: [
           {
-            id: "think",
-            badge: "Think",
-            title: "Docs & boards",
-            body: "PRDs, flows, priorities — align on what",
+            id: "software",
+            badge: "Software",
+            title: "The product",
+            body: "Features, UX, reliability — why users keep paying",
             accent: "#7b5cff",
           },
           {
-            id: "show",
-            badge: "Show",
-            title: "Figma et al.",
-            body: "Prototypes & states — align on how it looks",
+            id: "as-a-service",
+            badge: "as a Service",
+            title: "Service delivery",
+            body: "Cloud ops, updates, support & SLA — you sell ongoing service",
             accent: "#2e6bff",
           },
           {
-            id: "ship",
-            badge: "Ship",
-            title: "Jira / PM tools",
-            body: "Sprints, tasks, QA — align on when it ships",
+            id: "subscription",
+            badge: "Subscribe",
+            title: "Subscription",
+            body: "Monthly/annual, seats, usage — billing shapes the roadmap",
             accent: "#d55559",
           },
         ],
         takeaway:
-          "Tools are carriers; the point is **shareable artifacts at every stage** so less gets lost in hallway conversations.",
+          "Remember the full phrase **Software as a Service**: SaaS is a product and business model built on delivering value users will pay for again and again.",
       },
       {
-        slug: "user-journey",
-        title: "How to Map a User Journey",
+        slug: "prd",
+        title: "What Is a PRD — and How to Write One",
         excerpt:
-          "Turn “where users come from, where they stall, why they leave” into a map the team can argue over.",
-        readMinutes: 5,
+          "Product Requirements Document — the shared spec for what to build, why, and how to accept it.",
+        readMinutes: 6,
         intro:
-          "A user journey map is not slide decoration — it aligns **touchpoints, emotions, and pain points** into one shared terrain.",
+          "Before engineering starts, PMs most often ship a **PRD**. It’s not about length — it’s about giving design, dev, QA, and ops **one place** to learn the problem, scope, and definition of done.",
         sections: [
           {
-            heading: "Pick one real path",
+            heading: "Full name · Product Requirements Document",
             body:
-              "Start with a high-value path like “first-time user completes core action” rather than covering every scenario. Example: sign up → browse → cart → pay → return.",
+              "**PRD** stands for **Product Requirements Document**. It captures **product-level** needs: user scenarios, feature scope, business rules, and acceptance criteria — not low-level implementation (that belongs in tech specs / API docs). A good PRD is executable consensus, not a brainstorm note.",
           },
           {
-            heading: "What each column holds",
+            heading: "What a PRD is for",
             body:
-              "Stage, user actions, touchpoints, thoughts & feelings, opportunities. Not every cell must be full — the **emotion curve** is what teams should debate.",
+              "Reduce misalignment from hallway chats; give scheduling and task breakdown a source of truth; give QA clear acceptance criteria; leave a **version trail** for later iterations. Typical readers: design, frontend/backend, QA, ops — ask what each role needs from the doc before you write.",
           },
           {
-            heading: "What to do after mapping",
+            heading: "Recommended structure",
             body:
-              "The map should feed backlog: a emotional drop often means slow loads, misleading copy, or payment failure. Good maps create priorities; they shouldn’t hang on a wall untouched.",
+              "1. **Context & goals** — why now, success metrics; 2. **Users & scenarios**; 3. **Scope** — in / out (out-of-scope matters); 4. **Functional spec** — flows, states, edge cases; 5. **Acceptance criteria** — testable, unambiguous; 6. **Timeline & dependencies**. Small requests can merge sections, but **goals, scope, and acceptance** should rarely be skipped.",
+          },
+          {
+            heading: "How to write one that ships",
+            body:
+              "Lead with **user stories** or scenarios (“As a… I want… so that…”), then rules and prototype links. **One acceptance line per requirement** — avoid “better UX” or “make it smooth” without tests. Flow diagrams or Figma links beat walls of prose. Track version, changelog, and review outcomes — PRDs are living documents.",
+          },
+          {
+            heading: "Common mistakes",
+            body:
+              "Turning the PRD into a tech spec (schemas/APIs belong elsewhere); adjectives without acceptance; scope creep — every “while we’re at it” should tie back to goals. The other extreme is too thin, forcing dev to guess and rework.",
+          },
+        ],
+        callouts: [
+          {
+            id: "product",
+            badge: "Product",
+            title: "Product lens",
+            body: "Scenarios, value, rules — what, not how to implement",
+            accent: "#7b5cff",
+          },
+          {
+            id: "requirements",
+            badge: "Requirements",
+            title: "Requirement items",
+            body: "Features + edge cases + acceptance — testable and schedulable",
+            accent: "#2e6bff",
+          },
+          {
+            id: "document",
+            badge: "Document",
+            title: "Team alignment",
+            body: "Versions, reviews, changelog — single source of truth",
+            accent: "#d55559",
           },
         ],
         takeaway:
-          "Journey maps let product, design, and growth speak from the same map — users are paths that stall, not abstract metrics.",
-      },
-    ],
-    growth: [
-      {
-        slug: "north-star-metric",
-        title: "What Is a North Star Metric?",
-        excerpt:
-          "The one number the whole company aligns on — a compass, not a substitute for thinking.",
-        readMinutes: 4,
-        intro:
-          "A North Star Metric answers: **if we could only optimize one number, which best reflects value users get from the product?**",
-        sections: [
-          {
-            heading: "What makes a good north star",
-            body:
-              "Measurable, tightly tied to core value, reflects real usage. Examples: Spotify listening time, Airbnb booked nights. Avoid vanity metrics like raw DAU unless DAU itself equals value.",
-          },
-          {
-            heading: "How it relates to OKRs",
-            body:
-              "The north star is the compass; OKRs are quarterly campaigns. You can break the star into several Key Results per quarter, but changing the star every quarter erases institutional memory.",
-          },
-        ],
-        takeaway:
-          "Choosing a north star is strategy, not math: what does “success” look like for users on our product?",
+          "PRD = **Product Requirements Document**: clarify what to build with context, scope, and acceptance — so the team can build, test, and retrospect without guessing.",
       },
     ],
     seo: [
       {
-        slug: "search-intent",
-        title: "Four Types of Search Intent",
-        excerpt:
-          "Understanding why people search beats keyword stuffing for useful traffic.",
-        readMinutes: 4,
+        slug: "what-is-seo",
+        title: "What Is SEO?",
+        excerpt: "Search Engine Optimization — being found and clicked in search results.",
+        readMinutes: 3,
         intro:
-          "The same keyword can hide completely different intents. Match intent and both rankings and conversion improve.",
+          "**SEO** stands for **Search Engine Optimization**: improving your site and content so it ranks and gets clicks in Google, Bing, and other search engines.",
         sections: [
           {
-            heading: "Informational",
+            heading: "Full name · Search Engine Optimization",
             body:
-              "User wants to learn — e.g. “what are Core Web Vitals”. Best fit: tutorials, glossaries, deep guides.",
+              "The goal is not to trick algorithms — it’s to make pages **clear, crawlable, and aligned with search intent** so engines can recommend them to the right users.",
           },
           {
-            heading: "Navigational",
+            heading: "What SEO actually does",
             body:
-              "User wants a specific brand or site — e.g. “Isabel blog”. Own brand SERPs with official pages.",
-          },
-          {
-            heading: "Commercial investigation",
-            body:
-              "User compares options — e.g. “Notion vs Obsidian”. Best fit: comparisons, reviews, checklists.",
-          },
-          {
-            heading: "Transactional",
-            body:
-              "User is ready to act — e.g. “SEO consultant pricing”. Landing pages and CTAs should be direct.",
+              "Three layers: **can be crawled** (technical access), **can be understood** (titles, structure, semantics), **deserves to rank** (quality, UX, authority). Technical SEO, content SEO, and off-site signals all serve these.",
           },
         ],
         takeaway:
-          "Label intent before writing: informational and transactional pieces need different titles, structure, and CTAs.",
+          "SEO = the right people finding you in search — through structure, content, and experience, not keyword stuffing.",
+      },
+      {
+        slug: "why-seo",
+        title: "Why SEO Matters",
+        excerpt: "Organic search: high intent, low marginal cost, compounding returns.",
+        readMinutes: 3,
+        intro:
+          "Paid ads stop when spend stops. SEO builds **durable organic visibility**. Users arrive with a question — closer to real need than passive impressions.",
+        sections: [
+          {
+            heading: "Search is still an intent channel",
+            body:
+              "People search to buy, learn, and compare. Ranking means **zero marginal click cost**; missing results means invisibility to that demand.",
+          },
+          {
+            heading: "Compounding and trust",
+            body:
+              "Strong pages keep earning traffic; rankings accumulate **topical authority** over time. SEO is slow heat, but it’s an asset — not a one-off campaign.",
+          },
+          {
+            heading: "If you skip it",
+            body:
+              "Competitors capture demand, brand queries get intercepted, product value stays undiscovered. SEO isn’t the only channel — but ignoring search gives away precise free traffic.",
+          },
+        ],
+        takeaway: "You need SEO because users are searching — if you’re not there, they go elsewhere.",
+      },
+      {
+        slug: "seo-workflow",
+        title: "SEO Workflow",
+        excerpt: "Research → optimize → measure, on a loop.",
+        readMinutes: 3,
+        intro:
+          "SEO isn’t a one-time meta tweak. It’s a **cycle**: know what people search, fix the site, validate with data.",
+        sections: [
+          {
+            heading: "1. Research",
+            body:
+              "Pick target keywords and **search intent**; study SERPs and gaps; prioritize terms you can win and that matter.",
+          },
+          {
+            heading: "2. Optimize",
+            body:
+              "**Technical**: crawlability, speed, structured data, mobile; **Content**: titles, copy, internal links matched to intent; **Off-site**: earned links and mentions. Work in topic clusters, not random tag edits.",
+          },
+          {
+            heading: "3. Measure",
+            body:
+              "Track rankings, clicks, impressions (Search Console, etc.); watch on-page engagement and conversion; iterate. SEO lags — review on a **monthly** cadence, not daily panic.",
+          },
+        ],
+        takeaway: "Research sets direction, optimization ships it, measurement closes the loop.",
+      },
+    ],
+    ai: [
+      {
+        slug: "llm-and-agent",
+        title: "LLMs vs AI Agents",
+        excerpt: "Models understand and generate; agents plan, use tools, and finish tasks.",
+        readMinutes: 4,
+        intro:
+          "**LLM** (Large Language Model) and **AI Agent** are often paired — but they play different roles: brain vs system that acts.",
+        sections: [
+          {
+            heading: "What is an LLM",
+            body:
+              "A **Large Language Model** trained on massive text: strong at language, reasoning, and summarization. Alone, it only **outputs text** — it can’t query your DB, send email, or edit files by itself.",
+          },
+          {
+            heading: "What is an Agent",
+            body:
+              "An **Agent** wraps the LLM with **goals, planning, and tools**: break tasks into steps, pick APIs/scripts, react to results, loop until done. Plugin-enabled chatbots and coding agents live here.",
+          },
+          {
+            heading: "How they relate",
+            body:
+              "The LLM provides **language and decisions**; the Agent provides **execution and the outside world**. Without an LLM, agents struggle with messy instructions; without an Agent, an LLM stays a chat box — hard to finish multi-step work.",
+          },
+        ],
+        takeaway:
+          "LLMs think and speak; agents act and iterate — shipping usually means LLM + tools + workflow.",
+      },
+      {
+        slug: "rag",
+        title: "What Is RAG?",
+        excerpt: "Retrieval-Augmented Generation — retrieve first, then generate.",
+        readMinutes: 3,
+        intro:
+          "LLM training has cutoffs and no access to your private docs. **RAG** retrieves relevant chunks into context before the model answers.",
+        sections: [
+          {
+            heading: "Full name · Retrieval-Augmented Generation",
+            body:
+              "**Retrieve** relevant passages from a knowledge base (vector store, docs), then **generate** an answer with those passages in the prompt.",
+          },
+          {
+            heading: "Problems it solves",
+            body:
+              "Fewer **hallucinations**; access to **fresh or internal** data; answers **traceable** to source chunks for verification.",
+          },
+          {
+            heading: "Basic pipeline",
+            body:
+              "Chunk documents → embed & index → user asks → retrieve top-K chunks → append to prompt → LLM responds. In agent setups, RAG is often the “look it up” step on repeat.",
+          },
+        ],
+        takeaway:
+          "RAG = look up, then answer — so the model speaks from your data, not memory alone.",
       },
     ],
   },
 };
 
-export function getKnowledgeContent(locale: Locale): KnowledgeContent {
-  return locale === "zh" ? zh : en;
-}
-
-export function getKnowledgeArticle(
-  locale: Locale,
-  category: KnowledgeCategorySlug,
-  articleSlug: string
-): KnowledgeArticle | null {
-  const content = getKnowledgeContent(locale);
-  return (
-    content.articles[category].find((a) => a.slug === articleSlug) ?? null
-  );
-}
-
-export function getAllKnowledgeArticles(locale: Locale): {
-  category: KnowledgeCategoryMeta;
-  article: KnowledgeArticle;
-}[] {
-  const content = getKnowledgeContent(locale);
-  return content.categories.flatMap((category) =>
-    content.articles[category.slug].map((article) => ({
-      category,
-      article,
-    }))
-  );
-}
+export const fallbackKnowledgeByLocale: Record<Locale, KnowledgeContent> = {
+  zh,
+  en,
+};

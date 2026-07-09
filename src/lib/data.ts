@@ -1,3 +1,4 @@
+import { cache } from "react";
 import prisma from "@/lib/prisma";
 import {
   fallbackBlogPosts,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/blog-categories";
 import { getLocalizedBlogFields } from "@/i18n/blog-posts";
 import type { Locale } from "@/i18n/config";
+import { isDbAvailable } from "@/lib/db-availability";
 
 function localizeBlogPost(post: BlogPost, locale: Locale): BlogPost {
   const localized = getLocalizedBlogFields(post.slug, locale);
@@ -32,37 +34,7 @@ function localizeBlogPosts(posts: BlogPost[], locale?: Locale): BlogPost[] {
   return posts.map((post) => localizeBlogPost(post, locale));
 }
 
-let dbAvailabilityCache: { value: boolean; checkedAt: number } | null = null;
-const DB_CHECK_TTL_MS = 60_000;
-const DB_CHECK_TIMEOUT_MS = 750;
-
-async function isDbAvailable(): Promise<boolean> {
-  if (!process.env.DATABASE_URL) return false;
-
-  const now = Date.now();
-  if (
-    dbAvailabilityCache &&
-    now - dbAvailabilityCache.checkedAt < DB_CHECK_TTL_MS
-  ) {
-    return dbAvailabilityCache.value;
-  }
-
-  try {
-    await Promise.race([
-      prisma.$queryRaw`SELECT 1`,
-      new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error("db-timeout")), DB_CHECK_TIMEOUT_MS);
-      }),
-    ]);
-    dbAvailabilityCache = { value: true, checkedAt: now };
-    return true;
-  } catch {
-    dbAvailabilityCache = { value: false, checkedAt: now };
-    return false;
-  }
-}
-
-export async function getStats(): Promise<Stat[]> {
+export const getStats = cache(async (): Promise<Stat[]> => {
   if (!(await isDbAvailable())) return fallbackStats;
   try {
     const stats = await prisma.stat.findMany({ orderBy: { order: "asc" } });
@@ -70,9 +42,9 @@ export async function getStats(): Promise<Stat[]> {
   } catch {
     return fallbackStats;
   }
-}
+});
 
-export async function getProjects(featuredOnly = false): Promise<Project[]> {
+export const getProjects = cache(async (featuredOnly = false): Promise<Project[]> => {
   if (!(await isDbAvailable())) {
     return featuredOnly
       ? fallbackProjects.filter((p) => p.featured)
@@ -93,7 +65,7 @@ export async function getProjects(featuredOnly = false): Promise<Project[]> {
       ? fallbackProjects.filter((p) => p.featured)
       : fallbackProjects;
   }
-}
+});
 
 export async function getBlogPosts(options?: {
   featured?: boolean;

@@ -415,6 +415,37 @@
     margin: -1px;
   }
 
+  .writing-post-list {
+    @apply mt-10 divide-y divide-[var(--color-border)]/80;
+  }
+
+  .writing-post-item {
+    @apply block py-7 transition-colors duration-150 first:pt-2;
+  }
+
+  .writing-post-item:hover .writing-post-title {
+    color: var(--color-text-secondary);
+  }
+
+  .writing-post-meta {
+    @apply flex flex-wrap items-center gap-2 text-xs;
+    color: var(--color-text-dim);
+  }
+
+  .writing-post-title {
+    @apply mt-2 text-lg font-bold leading-snug tracking-tight transition-colors sm:text-xl;
+    color: var(--color-foreground);
+  }
+
+  .writing-post-excerpt {
+    @apply mt-2 max-w-2xl text-[15px] leading-relaxed;
+    color: var(--color-text-secondary);
+  }
+
+  .writing-doc .knowledge-doc-link--active {
+    font-weight: 500;
+  }
+
   /* Writing / blog */
   .writing-filter-sticky {
     position: sticky;
@@ -602,9 +633,9 @@
   }
 
   .knowledge-sidebar-panel {
-    @apply rounded-2xl border border-[var(--color-border)] p-4 backdrop-blur-md sm:p-5;
-    background: color-mix(in srgb, var(--color-background) 78%, transparent);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+    @apply rounded-2xl border border-[var(--color-border)]/80 p-4 backdrop-blur-sm sm:p-5;
+    background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+    box-shadow: none;
   }
 
   .knowledge-sidebar-divider {
@@ -619,47 +650,220 @@
   }
 
   .knowledge-sidebar-scroll {
-    max-height: min(58vh, 32rem);
+    max-height: min(52vh, 28rem);
     overflow-y: auto;
     padding-right: 0.25rem;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--color-foreground) 18%, transparent) transparent;
   }
 
-  .knowledge-category-sticky {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 20;
-    padding-block: 0.25rem;
+  .knowledge-layout {
+    --knowledge-rail-w: 3rem;
+    --knowledge-sidebar-w: 16.5rem;
+    --knowledge-nav-gap: 0.75rem;
+    --knowledge-header-offset: 4.25rem;
+    --knowledge-dock-offset: 6.25rem;
+    @apply flex flex-col gap-4 lg:gap-0;
   }
 
-  .knowledge-category-sticky--page-top {
-    top: 3.25rem;
-    margin-bottom: 0.25rem;
+  /* Vite-style doc layout */
+  .knowledge-doc {
+    --knowledge-doc-sidebar-w: 17rem;
+    --knowledge-doc-aside-w: 11.5rem;
+    --knowledge-doc-header-offset: 4rem;
+    --knowledge-doc-dock-offset: 6.5rem;
+    @apply relative;
   }
 
   @media (min-width: 1024px) {
-    .knowledge-category-sticky {
-      top: 4rem;
+    .knowledge-doc {
+      display: grid;
+      grid-template-columns: var(--knowledge-doc-sidebar-w) minmax(0, 1fr);
+      column-gap: 2rem;
+      align-items: start;
     }
+  }
 
-    .knowledge-category-sticky--page-top {
-      top: 3.75rem;
+  @media (min-width: 1280px) {
+    .knowledge-doc {
+      --knowledge-doc-sidebar-w: 18rem;
+      grid-template-columns:
+        var(--knowledge-doc-sidebar-w) minmax(0, 1fr) var(--knowledge-doc-aside-w);
+      column-gap: 2.5rem;
     }
+  }
+
+  .knowledge-doc-sidebar {
+    @apply min-h-0;
+  }
+
+  .knowledge-doc-sidebar--compact .knowledge-doc-group-title {
+    display: none;
+  }
+
+  .knowledge-doc-sidebar--compact .knowledge-doc-nav {
+    @apply gap-1;
+  }
+
+  .knowledge-doc-sidebar--compact .knowledge-doc-link {
+    @apply py-2 text-sm;
+  }
+
+  @media (min-width: 1024px) {
+    .knowledge-doc-sidebar {
+      position: sticky;
+      top: var(--knowledge-doc-header-offset);
+      max-height: calc(
+        100dvh - var(--knowledge-doc-header-offset) - var(--knowledge-doc-dock-offset)
+      );
+      overflow-y: auto;
+      padding-right: 1.25rem;
+      border-right: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--color-foreground) 15%, transparent)
+        transparent;
+    }
+  }
+
+  .knowledge-doc-nav {
+    @apply flex flex-col gap-6 pb-2;
+  }
+
+  .knowledge-doc-group-title {
+    @apply mb-2 text-[11px] font-bold uppercase tracking-[0.16em];
+    color: var(--color-text-dim);
+  }
+
+  .knowledge-doc-group-title--active {
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-links {
+    @apply flex flex-col gap-0.5;
+  }
+
+  .knowledge-doc-link {
+    @apply relative w-full rounded-md py-1.5 pl-3 pr-2 text-left text-[13px] leading-snug transition-colors duration-150;
+    color: var(--color-text-secondary);
+  }
+
+  .knowledge-doc-link:hover {
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-link--active {
+    @apply font-medium;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-link--active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--doc-accent, var(--color-accent));
+  }
+
+  .knowledge-doc-main {
+    @apply min-w-0;
+  }
+
+  @media (min-width: 1280px) {
+    .knowledge-doc-main {
+      max-width: 42rem;
+    }
+  }
+
+  .knowledge-doc-aside {
+    @apply min-h-0;
+  }
+
+  @media (min-width: 1280px) {
+    .knowledge-doc-aside {
+      position: sticky;
+      top: var(--knowledge-doc-header-offset);
+      max-height: calc(
+        100dvh - var(--knowledge-doc-header-offset) - var(--knowledge-doc-dock-offset)
+      );
+      overflow-y: auto;
+      padding-left: 0.5rem;
+    }
+  }
+
+  .knowledge-doc-aside-title {
+    @apply mb-3 text-[11px] font-bold uppercase tracking-[0.16em];
+    color: var(--color-text-dim);
+  }
+
+  .knowledge-doc-aside-nav ul {
+    @apply flex flex-col gap-2 border-l border-[var(--color-border)]/80;
+  }
+
+  .knowledge-doc-aside-link {
+    @apply block py-0.5 pl-3 text-[13px] leading-snug transition-colors duration-150;
+    color: var(--color-text-secondary);
+  }
+
+  .knowledge-doc-aside-link:hover {
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-header {
+    @apply border-b border-[var(--color-border)]/80 pb-8;
+  }
+
+  .knowledge-doc-meta {
+    @apply text-xs font-medium;
+    color: var(--color-text-dim);
+  }
+
+  .knowledge-doc-title {
+    @apply mt-3 text-[clamp(1.625rem,3vw,2.25rem)] font-bold leading-tight tracking-tight;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-intro {
+    @apply mt-4 max-w-2xl text-base leading-[1.75];
+    color: var(--color-text-secondary);
+  }
+
+  .knowledge-doc-sections {
+    @apply mt-10 space-y-10;
+  }
+
+  .knowledge-doc-section-title {
+    @apply text-lg font-bold tracking-tight sm:text-xl;
+    color: var(--color-foreground);
+  }
+
+  .knowledge-doc-section-body {
+    @apply mt-3 max-w-2xl text-[15px] leading-[1.8];
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 1280px) {
+    .knowledge-layout {
+      --knowledge-rail-w: 3.25rem;
+      --knowledge-sidebar-w: 18rem;
+      --knowledge-nav-gap: 0.875rem;
+    }
+  }
+
+  .knowledge-category-nav--vertical {
+    @apply p-0;
   }
 
   .knowledge-category-panel {
-    @apply rounded-2xl border border-[var(--color-border)] p-4 backdrop-blur-md sm:p-5;
-    background: color-mix(in srgb, var(--color-background) 82%, transparent);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+    @apply rounded-2xl border border-[var(--color-border)]/80 p-4 backdrop-blur-sm sm:p-5;
+    background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+    box-shadow: none;
   }
 
   .knowledge-article-panel {
-    @apply rounded-2xl border border-[var(--color-border)] p-6 backdrop-blur-sm sm:p-8 lg:p-10;
-    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    @apply min-w-0 py-2 lg:py-4;
   }
 
   .knowledge-callout {

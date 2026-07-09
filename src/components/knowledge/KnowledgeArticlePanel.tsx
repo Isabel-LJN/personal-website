@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { CSSProperties } from "react";
 import type { KnowledgeArticle } from "@/i18n/knowledge-content";
+import { slugifyHeading } from "@/lib/slugify-heading";
 
 interface KnowledgeArticlePanelProps {
   article: KnowledgeArticle;
@@ -35,22 +36,16 @@ export function KnowledgeArticlePanel({
     <motion.article
       key={article.slug}
       className="knowledge-article-panel"
-      initial={reduce ? false : { opacity: 0, y: 16 }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease }}
+      transition={{ duration: 0.35, ease }}
     >
-      <header className="border-b border-[var(--color-border)] pb-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="aw-label text-[var(--color-text-dim)]">
-            {article.readMinutes} {readMinutesLabel}
-          </span>
-        </div>
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-[var(--color-foreground)] sm:text-3xl">
-          {article.title}
-        </h2>
-        <p className="aw-body mt-4 max-w-2xl text-base leading-relaxed">
-          {renderInline(article.intro)}
+      <header className="knowledge-doc-header">
+        <p className="knowledge-doc-meta">
+          {article.readMinutes} {readMinutesLabel}
         </p>
+        <h1 className="knowledge-doc-title">{article.title}</h1>
+        <p className="knowledge-doc-intro">{renderInline(article.intro)}</p>
       </header>
 
       {article.callouts && article.callouts.length > 0 && (
@@ -80,28 +75,29 @@ export function KnowledgeArticlePanel({
         </div>
       )}
 
-      <div className="mt-10 space-y-8">
-        {article.sections.map((section, index) => (
-          <motion.section
-            key={section.heading}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08 * (index + 1), ease }}
-          >
-            <h3 className="flex items-center gap-3 text-lg font-bold tracking-tight text-[var(--color-foreground)]">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-[10px] font-bold text-black">
-                {index + 1}
-              </span>
-              {section.heading}
-            </h3>
-            <p className="aw-body mt-3 max-w-2xl leading-relaxed">
-              {renderInline(section.body)}
-            </p>
-          </motion.section>
-        ))}
+      <div className="knowledge-doc-sections">
+        {article.sections.map((section, index) => {
+          const sectionId = slugifyHeading(section.heading);
+
+          return (
+            <motion.section
+              key={section.heading}
+              id={sectionId}
+              className="knowledge-doc-section scroll-mt-24"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.06 * (index + 1), ease }}
+            >
+              <h2 className="knowledge-doc-section-title">{section.heading}</h2>
+              <p className="knowledge-doc-section-body">
+                {renderInline(section.body)}
+              </p>
+            </motion.section>
+          );
+        })}
       </div>
 
-      <div className="knowledge-takeaway mt-10">
+      <div className="knowledge-takeaway mt-12">
         <p className="aw-label mb-2 text-[var(--color-text-dim)]">
           {takeawayLabel}
         </p>

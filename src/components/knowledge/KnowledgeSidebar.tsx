@@ -1,51 +1,55 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { localizedPath } from "@/i18n/config";
-import { useLocale } from "@/i18n/locale-context";
 import type { KnowledgeCategoryMeta, KnowledgeArticle } from "@/i18n/knowledge-content";
 import type { KnowledgeCategorySlug } from "@/lib/knowledge";
 
 interface KnowledgeSidebarProps {
   category: KnowledgeCategoryMeta;
   articles: KnowledgeArticle[];
+  activeCategory: KnowledgeCategorySlug;
+  activeArticle: string;
   navLabel: string;
   indexLabel: string;
+  embedded?: boolean;
   className?: string;
+  onSelectArticle: (category: KnowledgeCategorySlug, articleSlug: string) => void;
 }
 
 export function KnowledgeSidebar({
   category,
   articles,
+  activeCategory,
+  activeArticle,
   navLabel,
   indexLabel,
+  embedded = false,
   className,
+  onSelectArticle,
 }: KnowledgeSidebarProps) {
-  const { locale } = useLocale();
-  const searchParams = useSearchParams();
-  const reduce = useReducedMotion();
-
-  const activeCategory =
-    (searchParams.get("category") as KnowledgeCategorySlug | null) ??
-    category.slug;
-  const activeArticle =
-    searchParams.get("article") ?? articles[0]?.slug ?? null;
-
   return (
-    <aside className={cn("knowledge-sidebar", className)} aria-label={navLabel}>
-      <div className="knowledge-sidebar-panel flex h-full flex-col">
-        <div className="shrink-0 border-b border-[var(--color-border)] pb-4">
+    <aside
+      className={cn(
+        "knowledge-sidebar min-h-0",
+        embedded ? "flex min-h-0 flex-1 flex-col" : "h-full",
+        className
+      )}
+      aria-label={navLabel}
+    >
+      <div
+        className={cn(
+          "flex min-h-0 flex-col overflow-hidden",
+          embedded
+            ? "h-full flex-1 pt-4"
+            : "knowledge-sidebar-panel h-full"
+        )}
+      >
+        <div className={cn("shrink-0", embedded ? "pb-3" : "border-b border-[var(--color-border)]/80 pb-3")}>
           <p className="aw-label text-[var(--color-text-dim)]">{indexLabel}</p>
-          <h2
-            className="mt-2 text-lg font-bold tracking-tight text-[var(--color-foreground)]"
-            style={{ color: category.accent }}
-          >
+          <h2 className="mt-1.5 text-base font-bold tracking-tight text-[var(--color-foreground)]">
             {category.label}
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-dim)]">
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-text-dim)]">
             {category.description}
           </p>
         </div>
@@ -56,31 +60,27 @@ export function KnowledgeSidebar({
         >
           {articles.map((article, index) => {
             const isActive = activeArticle === article.slug;
-            const href = `${localizedPath(locale, "/knowledge")}?category=${activeCategory}&article=${article.slug}`;
             const num = String(index + 1).padStart(2, "0");
 
             return (
-              <Link
+              <button
                 key={article.slug}
-                href={href}
-                scroll={false}
+                type="button"
+                onClick={() => onSelectArticle(activeCategory, article.slug)}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group relative flex gap-3 rounded-xl px-3 py-3 transition-all duration-200",
+                  "group relative flex w-full gap-2.5 rounded-lg px-2.5 py-2.5 text-left transition-colors duration-200",
                   isActive
-                    ? "bg-[var(--color-surface)] shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
-                    : "hover:bg-[var(--color-surface)]/60"
+                    ? "bg-[var(--color-accent)]/12"
+                    : "hover:bg-[var(--color-surface)]/70"
                 )}
               >
-                {isActive && !reduce && (
-                  <motion.span
-                    layoutId="knowledge-article-pill"
-                    className="absolute inset-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/95"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                {isActive && (
+                  <span
+                    className="absolute bottom-2 left-0 top-2 w-0.5 rounded-full"
+                    style={{ backgroundColor: category.accent }}
+                    aria-hidden
                   />
-                )}
-                {isActive && reduce && (
-                  <span className="absolute inset-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/95" />
                 )}
 
                 <span
@@ -109,15 +109,7 @@ export function KnowledgeSidebar({
                     {article.excerpt}
                   </span>
                 </span>
-
-                {isActive && (
-                  <span
-                    className="relative my-1 w-0.5 shrink-0 self-stretch rounded-full"
-                    style={{ backgroundColor: category.accent }}
-                    aria-hidden
-                  />
-                )}
-              </Link>
+              </button>
             );
           })}
         </nav>

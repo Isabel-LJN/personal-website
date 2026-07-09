@@ -1,4 +1,4 @@
-export type SearchItemKind = "blog" | "work" | "knowledge";
+export type SearchItemKind = "work" | "knowledge";
 
 export interface SearchIndexItem {
   id: string;

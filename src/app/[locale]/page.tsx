@@ -2,9 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { StorySection } from "@/components/home/StorySection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { OpenSourceSection } from "@/components/home/OpenSourceSection";
-import { WritingPreview } from "@/components/home/WritingPreview";
 import { ClosingSection } from "@/components/home/ClosingSection";
-import { getBlogPosts } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
 import { getDictionary } from "@/i18n/get-dictionary";
 import type { LocaleParams } from "@/i18n/config";
@@ -35,11 +33,6 @@ export default async function HomePage({
   const { locale: localeParam } = await params;
   if (!isValidLocale(localeParam)) throw new Error("Invalid locale");
   const dict = await getDictionary(localeParam);
-  const featuredPosts = await getBlogPosts({
-    featured: true,
-    limit: 2,
-    locale: localeParam,
-  });
 
   return (
     <>
@@ -47,7 +40,6 @@ export default async function HomePage({
       <StorySection dict={dict} />
       <FeaturedProjects locale={localeParam} dict={dict} />
       <OpenSourceSection dict={dict} />
-      <WritingPreview locale={localeParam} dict={dict} posts={featuredPosts} />
       <ClosingSection locale={localeParam} dict={dict} />
     </>
   );
