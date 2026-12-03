@@ -6,14 +6,14 @@ const en: Dictionary = {
     siteDescription:
       "Independent builder documenting SEO practice, product experiments, and AI workflows in public.",
     authorName: "Isabel",
-    authorTagline: "Independent builder · SEO in practice · Notes in public",
+    authorTagline: "Independent builder · SEO in practice · Explore in public",
     authorBio:
       "I ship small tools, write about search and systems, and share what I learn along the way.",
     email: "15171181332@163.com",
   },
   nav: [
     { label: "Profile", href: "/about" },
-    { label: "Notes", href: "/knowledge" },
+    { label: "Explore", href: "/knowledge" },
   ],
   common: {
     readMore: "Read more",
@@ -31,13 +31,13 @@ const en: Dictionary = {
     website: "Website",
     work: "Work",
     dockCta: "Contact",
-    searchPlaceholder: "Search notes & projects…",
-    searchEmpty: "Type to search notes and projects",
+    searchPlaceholder: "Search Explore & projects…",
+    searchEmpty: "Type to search Explore and projects",
     searchNoResults: "No results found",
     searchLoading: "Loading…",
     searchHint: "↑↓ navigate · Enter open · Esc close",
     searchWork: "Project",
-    searchKnowledge: "Notes",
+    searchKnowledge: "Explore",
     scrollToTop: "Back to top",
   },
   intro: {
@@ -50,13 +50,13 @@ const en: Dictionary = {
       headline: "Tools for writing,",
       headlineAccent: "search, and workflow.",
       subline:
-        "I build QuickCopy, maintain an SEO knowledge base, and run AI workflow experiments — then write down what actually works.",
+        "I build QuickCopy and run AI workflow experiments — then write down what actually works.",
       ctaProjects: "See featured work",
       ctaAbout: "My profile",
     },
     story: {
       label: "How I got here",
-      title: "Less pitch deck, more notebook.",
+      title: "Less pitch deck, more Explore.",
       blocks: [
         {
           id: "start",
@@ -68,7 +68,7 @@ const en: Dictionary = {
           id: "build",
           chapter: "02",
           title: "Ship small, learn in public",
-          body: "QuickCopy came from daily friction. The SEO knowledge base grew because I needed a place to organize patterns I kept re-explaining. AI experiments live in the open because the field moves faster than any static portfolio.",
+          body: "QuickCopy came from daily friction. AI experiments live in the open because the field moves faster than any static portfolio.",
         },
         {
           id: "now",
@@ -82,7 +82,7 @@ const en: Dictionary = {
       label: "Featured projects",
       title: "Things I'm building",
       description:
-        "Three ongoing projects that shape how I think about product, search, and automation.",
+        "Ongoing projects that shape how I think about product and workflow.",
       items: [
         {
           slug: "quickcopy",
@@ -94,17 +94,6 @@ const en: Dictionary = {
           status: "Active",
           image:
             "https://images.unsplash.com/photo-1616461366505-27b3c8310164?w=1400&q=80",
-        },
-        {
-          slug: "seo-knowledge-base",
-          title: "SEO Knowledge Base",
-          description:
-            "A structured reference for technical SEO, content patterns, and diagnostics — the notes I wish existed when I was learning.",
-          tags: ["SEO", "Documentation", "Next.js"],
-          year: "2024",
-          status: "Growing",
-          image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
         },
         {
           slug: "ai-workflow",
@@ -289,6 +278,26 @@ const en: Dictionary = {
       ],
       movieItems: [
         {
+          id: "home-alone",
+          title: "Home Alone 1 / 2",
+          subtitle: "小鬼当家 1 / 2",
+          tags: "Comedy · Childhood · Christmas",
+          note: "Rewatch every winter — the trap sequences still feel wildly inventive.",
+          accent: "#c04a4e",
+          accentEnd: "#6b3033",
+          photo: "/posters/home-alone.jpg",
+        },
+        {
+          id: "harry-potter",
+          title: "Harry Potter",
+          subtitle: "哈利·波特",
+          tags: "Fantasy · Coming-of-age · Magic",
+          note: "From Platform 9¾ all the way to Hogwarts — the series feels like bringing childhood back.",
+          accent: "#6b4c9a",
+          accentEnd: "#2f1f4a",
+          photo: "/posters/harry-potter.jpg",
+        },
+        {
           id: "shawshank",
           title: "The Shawshank Redemption",
           subtitle: "肖申克的救赎",
@@ -327,16 +336,6 @@ const en: Dictionary = {
           accent: "#d55559",
           accentEnd: "#7a3537",
           photo: "/posters/flipped.jpg",
-        },
-        {
-          id: "home-alone",
-          title: "Home Alone",
-          subtitle: "小鬼当家",
-          tags: "Comedy · Childhood · Christmas",
-          note: "Rewatch every winter — the trap sequences still feel wildly inventive.",
-          accent: "#c04a4e",
-          accentEnd: "#6b3033",
-          photo: "/posters/home-alone.jpg",
         },
         {
           id: "charlie-chocolate",
@@ -536,13 +535,12 @@ const en: Dictionary = {
     },
   },
   knowledge: {
-    metaTitle: "Notes",
+    metaTitle: "Explore",
     metaDescription:
-      "Concept notes on product, SEO, and AI — sidebar navigation, focused reading.",
-    subtitle: "Notes",
-    title: "Concepts, clarified",
-    description:
-      "Pick an entry on the left, read in the center — like browsing a docs site.",
+      "App, AI, and life — how things get made, tools, and how it feels. Sidebar nav, focused reading.",
+    subtitle: "Explore",
+    title: "Notes from making",
+    description: "App / Web, AI, life — pick a topic on the left, read in the center.",
     navLabel: "Sidebar navigation",
     topicsLabel: "Topic",
     indexLabel: "In this topic",
@@ -553,10 +551,10 @@ const en: Dictionary = {
   },
   works: {
     metaTitle: "Work",
-    metaDescription: "Projects in progress — tools, notes, and experiments.",
+    metaDescription: "Projects in progress — tools and experiments.",
     subtitle: "Work",
     title: "Things I'm building",
-    description: "Three ongoing projects. Open a card for the full case study.",
+    description: "Ongoing projects. Open a card for the full case study.",
     backToWorks: "Back to work",
     viewProject: "View case study",
     viewAllWorks: "All work",
@@ -620,11 +618,6 @@ const en: Dictionary = {
       otherProjectsTitle: "Also in progress",
       otherProjects: [
         {
-          slug: "seo-knowledge-base",
-          title: "SEO Knowledge Base",
-          description: "Structured notes on technical SEO and diagnostics.",
-        },
-        {
           slug: "ai-workflow",
           title: "AI Workflow Experiments",
           description: "Small automations for research, drafting, and QA.",
@@ -666,7 +659,7 @@ const en: Dictionary = {
     tagline:
       "Independent builder — tools, search, and experiments documented in public.",
     linksLabel: "Links",
-    reels: ["TOOLS", "SEARCH", "NOTES"],
+    reels: ["TOOLS", "SEARCH", "EXPLORE"],
   },
 };
 

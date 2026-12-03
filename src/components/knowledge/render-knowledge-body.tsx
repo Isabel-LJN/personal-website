@@ -5,7 +5,9 @@ import { localizedPath } from "@/i18n/config";
 import { useLocale } from "@/i18n/locale-context";
 import type { KnowledgeCategorySlug } from "@/lib/knowledge";
 
-const INTERNAL_LINK_RE = /\[\[([^/[\]]+)\/([^|[\]]+)\|([^[\]]+)\]\]/g;
+const INTERNAL_LINK_RE = /\[\[([^/[\]]+)\/([^|[\]]+)\|([^[\]]+)\]\]/;
+const EXTERNAL_LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/;
+const BARE_URL_RE = /https?:\/\/[^\s）\]},，]+/;
 
 interface KnowledgeBodyProps {
   text: string;
@@ -77,42 +79,106 @@ function renderInline(
   onArticleLink?: (category: KnowledgeCategorySlug, article: string) => void
 ) {
   const nodes: React.ReactNode[] = [];
-  let lastIndex = 0;
-  const re = new RegExp(INTERNAL_LINK_RE);
-  let match: RegExpExecArray | null;
+  let cursor = 0;
 
-  while ((match = re.exec(text)) !== null) {
-    if (match.index > lastIndex) {
+  while (cursor < text.length) {
+    const slice = text.slice(cursor);
+    const internal = INTERNAL_LINK_RE.exec(slice);
+    const external = EXTERNAL_LINK_RE.exec(slice);
+    const bareUrl = BARE_URL_RE.exec(slice);
+
+    let next: {
+      index: number;
+      length: number;
+      node: React.ReactNode;
+    } | null = null;
+
+    if (internal && internal.index != null) {
+      next = {
+        index: cursor + internal.index,
+        length: internal[0].length,
+        node: (
+          <KnowledgeArticleLink
+            key={`${keyPrefix}-il-${cursor + internal.index}`}
+            category={internal[1] as KnowledgeCategorySlug}
+            article={internal[2]}
+            label={internal[3]}
+            onNavigate={onArticleLink}
+          />
+        ),
+      };
+    }
+
+    if (external && external.index != null) {
+      const externalIndex = cursor + external.index;
+      if (!next || externalIndex < next.index) {
+        next = {
+          index: externalIndex,
+          length: external[0].length,
+          node: (
+            <a
+              key={`${keyPrefix}-el-${externalIndex}`}
+              href={external[2]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="knowledge-doc-inline-link"
+            >
+              {external[1]}
+            </a>
+          ),
+        };
+      }
+    }
+
+    if (bareUrl && bareUrl.index != null) {
+      const bareIndex = cursor + bareUrl.index;
+      // Prefer markdown links when they overlap the same URL span.
+      const coveredByMarkdown =
+        next != null &&
+        bareIndex >= next.index &&
+        bareIndex < next.index + next.length;
+      if (!coveredByMarkdown && (!next || bareIndex < next.index)) {
+        const href = bareUrl[0].replace(/[.,;:!?。，；：！？]+$/, "");
+        next = {
+          index: bareIndex,
+          length: href.length,
+          node: (
+            <a
+              key={`${keyPrefix}-url-${bareIndex}`}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="knowledge-doc-inline-link"
+            >
+              {href}
+            </a>
+          ),
+        };
+      }
+    }
+
+    if (!next) {
       nodes.push(
-        <Fragment key={`${keyPrefix}-pre-${lastIndex}`}>
-          {renderBold(text.slice(lastIndex, match.index), `${keyPrefix}-pre-${lastIndex}`)}
+        <Fragment key={`${keyPrefix}-tail-${cursor}`}>
+          {renderBold(text.slice(cursor), `${keyPrefix}-tail-${cursor}`)}
+        </Fragment>
+      );
+      break;
+    }
+
+    if (next.index > cursor) {
+      nodes.push(
+        <Fragment key={`${keyPrefix}-pre-${cursor}`}>
+          {renderBold(
+            text.slice(cursor, next.index),
+            `${keyPrefix}-pre-${cursor}`
+          )}
         </Fragment>
       );
     }
 
-    const category = match[1] as KnowledgeCategorySlug;
-    const article = match[2];
-    const label = match[3];
-
-    nodes.push(
-      <KnowledgeArticleLink
-        key={`${keyPrefix}-link-${match.index}`}
-        category={category}
-        article={article}
-        label={label}
-        onNavigate={onArticleLink}
-      />
-    );
-
-    lastIndex = match.index + match[0].length;
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(
-      <Fragment key={`${keyPrefix}-tail`}>
-        {renderBold(text.slice(lastIndex), `${keyPrefix}-tail`)}
-      </Fragment>
-    );
+    nodes.push(next.node);
+    cursor = next.index + next.length;
   }
 
   return nodes.length > 0 ? nodes : renderBold(text, keyPrefix);

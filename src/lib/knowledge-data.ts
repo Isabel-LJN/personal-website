@@ -144,6 +144,14 @@ function mapDbToContent(
       .filter((article): article is KnowledgeArticle => article != null);
   }
 
+  // Incomplete DB (e.g. old product/seo seeds) → caller falls back to static content.
+  if (categories.length !== knowledgeCategorySlugs.length) {
+    return null;
+  }
+  for (const slug of knowledgeCategorySlugs) {
+    if (articles[slug].length === 0) return null;
+  }
+
   return { categories, articles };
 }
 
@@ -161,7 +169,7 @@ async function loadKnowledgeFromDb(locale: Locale): Promise<KnowledgeContent> {
 }
 
 /** Bump when knowledge schema/content changes to bust stale ISR cache. */
-const KNOWLEDGE_CACHE_VERSION = "2025-07-09-internal-links";
+const KNOWLEDGE_CACHE_VERSION = "2026-03-12-explore-app-flow-split";
 
 const getKnowledgeFromDbCached = unstable_cache(
   async (locale: Locale) => loadKnowledgeFromDb(locale),

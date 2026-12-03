@@ -6,14 +6,14 @@ const zh: Dictionary = {
     siteDescription:
       "独立开发者，公开记录 SEO 实践、产品实验与 AI 工作流。",
     authorName: "Isabel",
-    authorTagline: "独立开发者 · SEO 实践 · 公开笔记",
+    authorTagline: "独立开发者 · SEO 实践 · 探索",
     authorBio:
       "做小工具、写搜索与系统相关的内容，并把过程中的收获整理出来。",
     email: "15171181332@163.com",
   },
   nav: [
     { label: "我是谁", href: "/about" },
-    { label: "笔记", href: "/knowledge" },
+    { label: "探索", href: "/knowledge" },
   ],
   common: {
     readMore: "阅读更多",
@@ -31,13 +31,13 @@ const zh: Dictionary = {
     website: "网站",
     work: "作品",
     dockCta: "联系我",
-    searchPlaceholder: "搜索笔记与作品…",
-    searchEmpty: "输入关键词，搜索笔记与作品",
+    searchPlaceholder: "搜索探索与作品…",
+    searchEmpty: "输入关键词，搜索探索与作品",
     searchNoResults: "没有找到相关内容",
     searchLoading: "加载中…",
     searchHint: "↑↓ 选择 · Enter 打开 · Esc 关闭",
     searchWork: "作品",
-    searchKnowledge: "笔记",
+    searchKnowledge: "探索",
     scrollToTop: "回到顶部",
   },
   intro: {
@@ -56,7 +56,7 @@ const zh: Dictionary = {
     },
     story: {
       label: "我是怎么走到这里的",
-      title: "少些 pitch，多些笔记。",
+      title: "少些 pitch，多些探索。",
       blocks: [
         {
           id: "start",
@@ -68,7 +68,7 @@ const zh: Dictionary = {
           id: "build",
           chapter: "02",
           title: "小步发布，公开学习",
-          body: "QuickCopy 来自日常摩擦。SEO 知识库是因为我需要一个地方，整理那些反复解释的模式。AI 实验放在公开处，因为这个领域变化比任何静态作品集都快。",
+          body: "QuickCopy 来自日常摩擦。AI 实验放在公开处，因为这个领域变化比任何静态作品集都快。",
         },
         {
           id: "now",
@@ -81,7 +81,7 @@ const zh: Dictionary = {
     projects: {
       label: "精选项目",
       title: "正在构建的事",
-      description: "三个持续进行中的项目，塑造我对产品、搜索与自动化的理解。",
+      description: "正在进行中的项目，塑造我对产品与工作流的理解。",
       items: [
         {
           slug: "quickcopy",
@@ -93,17 +93,6 @@ const zh: Dictionary = {
           status: "进行中",
           image:
             "https://images.unsplash.com/photo-1616461366505-27b3c8310164?w=1400&q=80",
-        },
-        {
-          slug: "seo-knowledge-base",
-          title: "SEO 知识库",
-          description:
-            "结构化整理技术 SEO、内容模式与诊断方法——是我学习时希望已有的笔记。",
-          tags: ["SEO", "文档", "Next.js"],
-          year: "2024",
-          status: "持续扩充",
-          image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
         },
         {
           slug: "ai-workflow",
@@ -286,6 +275,26 @@ const zh: Dictionary = {
       ],
       movieItems: [
         {
+          id: "home-alone",
+          title: "小鬼当家 1 / 2",
+          subtitle: "Home Alone",
+          tags: "喜剧 · 童年 · 圣诞",
+          note: "每年冬天都想再看一遍——陷阱设计放现在也是顶级创意。",
+          accent: "#c04a4e",
+          accentEnd: "#6b3033",
+          photo: "/posters/home-alone.jpg",
+        },
+        {
+          id: "harry-potter",
+          title: "哈利·波特",
+          subtitle: "Harry Potter",
+          tags: "奇幻 · 成长 · 魔法",
+          note: "从九又四分之三站台一路追到霍格沃茨——系列看完像带回一段自己的童年。",
+          accent: "#6b4c9a",
+          accentEnd: "#2f1f4a",
+          photo: "/posters/harry-potter.jpg",
+        },
+        {
           id: "shawshank",
           title: "肖申克的救赎",
           subtitle: "The Shawshank Redemption",
@@ -324,16 +333,6 @@ const zh: Dictionary = {
           accent: "#d55559",
           accentEnd: "#7a3537",
           photo: "/posters/flipped.jpg",
-        },
-        {
-          id: "home-alone",
-          title: "小鬼当家",
-          subtitle: "Home Alone",
-          tags: "喜剧 · 童年 · 圣诞",
-          note: "每年冬天都想再看一遍——陷阱设计放现在也是顶级创意。",
-          accent: "#c04a4e",
-          accentEnd: "#6b3033",
-          photo: "/posters/home-alone.jpg",
         },
         {
           id: "charlie-chocolate",
@@ -532,11 +531,11 @@ const zh: Dictionary = {
     },
   },
   knowledge: {
-    metaTitle: "笔记",
-    metaDescription: "产品、SEO 与 AI 的概念笔记——左侧导航，右侧阅读。",
-    subtitle: "笔记",
-    title: "把概念讲清楚",
-    description: "左侧选条目，中间读正文——像文档站一样浏览。",
+    metaTitle: "探索",
+    metaDescription: "App、AI 与生活——制作过程、工具与感受，左侧导航，右侧阅读。",
+    subtitle: "探索",
+    title: "边做边记",
+    description: "App / Web、AI、生活——左侧选主题，中间读正文。",
     navLabel: "侧边导航",
     topicsLabel: "主题",
     indexLabel: "本类目录",
@@ -547,10 +546,10 @@ const zh: Dictionary = {
   },
   works: {
     metaTitle: "作品",
-    metaDescription: "正在构建的项目——工具、笔记与实验。",
+    metaDescription: "正在构建的项目——工具与实验。",
     subtitle: "作品",
     title: "正在构建的事",
-    description: "三个持续进行中的项目。点进卡片查看案例详情。",
+    description: "正在进行中的项目。点进卡片查看案例详情。",
     backToWorks: "返回作品",
     viewProject: "查看案例",
     viewAllWorks: "全部作品",
@@ -609,11 +608,6 @@ const zh: Dictionary = {
       otherProjectsTitle: "其他进行中的项目",
       otherProjects: [
         {
-          slug: "seo-knowledge-base",
-          title: "SEO 知识库",
-          description: "技术 SEO 与诊断方法的结构化笔记。",
-        },
-        {
           slug: "ai-workflow",
           title: "AI 工作流实验",
           description: "用于调研、起草与质检的小型自动化。",
@@ -653,7 +647,7 @@ const zh: Dictionary = {
   footer: {
     tagline: "独立开发者——工具、搜索与实验，公开记录。",
     linksLabel: "链接",
-    reels: ["工具", "搜索", "笔记"],
+    reels: ["工具", "搜索", "探索"],
   },
 };
 

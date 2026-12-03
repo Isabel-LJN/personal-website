@@ -1,8 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { CSSProperties } from "react";
-import type { KnowledgeArticle } from "@/i18n/knowledge-content";
+import type { KnowledgeArticle, KnowledgeCallout } from "@/i18n/knowledge-content";
 import { slugifyHeading } from "@/lib/slugify-heading";
 import { KnowledgeBody } from "./render-knowledge-body";
 
@@ -25,6 +24,49 @@ function renderTakeaway(text: string) {
     ) : (
       part
     )
+  );
+}
+
+function FlowArrow() {
+  return (
+    <div className="knowledge-flow-arrow" aria-hidden>
+      <span className="knowledge-flow-arrow-shaft" />
+      <svg
+        className="knowledge-flow-arrow-head"
+        viewBox="0 0 8 12"
+        width="8"
+        height="12"
+        fill="none"
+      >
+        <path
+          d="M1.5 1L6.5 6L1.5 11"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="square"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function KnowledgeFlowchart({ steps }: { steps: KnowledgeCallout[] }) {
+  return (
+    <figure className="knowledge-flowchart">
+      <ol className="knowledge-flowchart-track">
+        {steps.map((step, index) => (
+          <li key={step.id} className="knowledge-flowchart-item">
+            {index > 0 ? <FlowArrow /> : null}
+            <div className="knowledge-flowchart-box">
+              <span className="knowledge-flowchart-step">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="knowledge-flowchart-title">{step.title}</p>
+              <p className="knowledge-flowchart-desc">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 
@@ -55,32 +97,16 @@ export function KnowledgeArticlePanel({
         </div>
       </header>
 
-      {article.callouts && article.callouts.length > 0 && (
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {article.callouts.map((card, index) => (
-            <motion.div
-              key={card.id}
-              className="knowledge-callout"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.05 * index, ease }}
-              style={
-                {
-                  "--callout-accent": card.accent,
-                } as CSSProperties
-              }
-            >
-              <span className="knowledge-callout-badge">{card.badge}</span>
-              <h3 className="mt-3 text-sm font-bold tracking-tight text-[var(--color-foreground)]">
-                {card.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                {card.body}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      )}
+      {article.callouts && article.callouts.length > 0 ? (
+        <motion.div
+          className="mt-8"
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.04, ease }}
+        >
+          <KnowledgeFlowchart steps={article.callouts} />
+        </motion.div>
+      ) : null}
 
       <div className="knowledge-doc-sections">
         {article.sections.map((section, index) => {

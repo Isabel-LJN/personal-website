@@ -12,6 +12,6 @@ export default async function BlogSlugRedirectPage({
   if (!isValidLocale(localeParam)) throw new Error("Invalid locale");
 
   redirect(
-    `${localizedPath(localeParam, "/knowledge")}?category=product&article=${defaultKnowledgeArticle("product")}`
+    `${localizedPath(localeParam, "/knowledge")}?category=app&article=${defaultKnowledgeArticle("app")}`
   );
 }

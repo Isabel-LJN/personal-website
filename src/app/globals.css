@@ -916,21 +916,46 @@
     @apply min-w-0 py-2 lg:py-4;
   }
 
-  .knowledge-callout {
-    @apply rounded-2xl border p-4 sm:p-5;
-    border-color: color-mix(in srgb, var(--callout-accent, #7b5cff) 22%, var(--color-border));
-    background: linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--callout-accent, #7b5cff) 8%, var(--color-surface)) 0%,
-      color-mix(in srgb, var(--color-surface) 96%, transparent) 100%
-    );
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  /* Horizontal flowchart */
+  .knowledge-flowchart {
+    @apply m-0 w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
   }
 
-  .knowledge-callout-badge {
-    @apply inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em];
-    color: var(--callout-accent, #7b5cff);
-    background: color-mix(in srgb, var(--callout-accent, #7b5cff) 12%, var(--color-surface));
+  .knowledge-flowchart-track {
+    @apply m-0 flex min-w-min list-none flex-row items-stretch p-0;
+  }
+
+  .knowledge-flowchart-item {
+    @apply flex min-w-0 flex-row items-center;
+    flex: 1 1 0;
+  }
+
+  .knowledge-flow-arrow {
+    @apply flex shrink-0 flex-row items-center px-1 text-[var(--color-foreground)]/45 sm:px-2;
+  }
+
+  .knowledge-flow-arrow-shaft {
+    @apply block h-px w-3 bg-current sm:w-5;
+  }
+
+  .knowledge-flow-arrow-head {
+    @apply -ml-0.5 shrink-0;
+  }
+
+  .knowledge-flowchart-box {
+    @apply min-w-[8.75rem] flex-1 rounded-md border border-[var(--color-foreground)]/55 bg-[var(--color-surface)] px-3 py-3.5 text-center shadow-none sm:min-w-[10rem] sm:px-3.5 sm:py-4;
+  }
+
+  .knowledge-flowchart-step {
+    @apply block text-[10px] font-semibold tracking-[0.16em] text-[var(--color-text-dim)];
+  }
+
+  .knowledge-flowchart-title {
+    @apply mt-1.5 text-sm font-bold tracking-tight text-[var(--color-foreground)] sm:text-base;
+  }
+
+  .knowledge-flowchart-desc {
+    @apply mt-1.5 text-xs leading-relaxed text-[var(--color-text-secondary)] sm:text-sm;
   }
 
   .knowledge-takeaway {

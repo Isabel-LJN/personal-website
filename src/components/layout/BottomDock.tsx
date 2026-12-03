@@ -76,7 +76,7 @@ export function BottomDock() {
     const routes = [
       localizedPath(locale, "/"),
       localizedPath(locale, "/about"),
-      `${localizedPath(locale, "/knowledge")}?category=product&article=abc-sides`,
+      `${localizedPath(locale, "/knowledge")}?category=app&article=app-making`,
       localizedPath(locale, "/works"),
       localizedPath(locale, "/contact"),
     ];
@@ -209,7 +209,7 @@ export function BottomDock() {
             {tabs.map((item) => {
               const href =
                 item.href === "/knowledge"
-                  ? `${localizedPath(locale, "/knowledge")}?category=product&article=abc-sides`
+                  ? `${localizedPath(locale, "/knowledge")}?category=app&article=app-making`
                   : localizedPath(locale, item.href);
               const active = isActive(path, item.href);
 
