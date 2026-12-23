@@ -265,6 +265,8 @@ export interface Dictionary {
       submit: string;
       submitting: string;
       success: string;
+      error: string;
+      unavailable: string;
       placeholders: {
         name: string;
         email: string;

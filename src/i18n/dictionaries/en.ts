@@ -646,6 +646,8 @@ const en: Dictionary = {
       submit: "Send message",
       submitting: "Sending…",
       success: "Message sent. I'll reply soon.",
+      error: "Couldn't send. Try again later, or email me directly.",
+      unavailable: "Couldn't deliver the message. Try again, or email me directly.",
       placeholders: {
         name: "Your name",
         email: "you@example.com",

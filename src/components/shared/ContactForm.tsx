@@ -38,9 +38,19 @@ export function ContactForm({ className, labels }: ContactFormProps) {
         body: JSON.stringify(data),
       });
 
+      const contentType = res.headers.get("content-type") ?? "";
+      const payload = contentType.includes("application/json")
+        ? ((await res.json()) as { error?: string })
+        : null;
+
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error ?? "Failed to send message");
+        throw new Error(
+          res.status === 503 ? labels.unavailable : labels.error
+        );
+      }
+
+      if (!payload) {
+        throw new Error(labels.error);
       }
 
       setStatus("success");
@@ -48,7 +58,10 @@ export function ContactForm({ className, labels }: ContactFormProps) {
     } catch (err) {
       setStatus("error");
       setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong"
+        err instanceof Error &&
+          (err.message === labels.unavailable || err.message === labels.error)
+          ? err.message
+          : labels.error
       );
     }
   }

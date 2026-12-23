@@ -635,6 +635,8 @@ const zh: Dictionary = {
       submit: "发送消息",
       submitting: "发送中…",
       success: "消息已发送，我会尽快回复。",
+      error: "发送失败，请稍后重试，或直接发邮件。",
+      unavailable: "留言暂时发不出去，请稍后再试，或直接发邮件。",
       placeholders: {
         name: "你的名字",
         email: "you@example.com",
