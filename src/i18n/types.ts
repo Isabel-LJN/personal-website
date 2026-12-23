@@ -265,6 +265,7 @@ export interface Dictionary {
       subject: string;
       message: string;
       optional: string;
+      emailHint: string;
       topics: string[];
       submit: string;
       submitting: string;
@@ -273,12 +274,6 @@ export interface Dictionary {
       sendAnother: string;
       error: string;
       unavailable: string;
-      mailto: string;
-      fallbackTitle: string;
-      fallbackBody: string;
-      openMail: string;
-      copyMessage: string;
-      copied: string;
       placeholders: {
         name: string;
         email: string;

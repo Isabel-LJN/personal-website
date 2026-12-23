@@ -3,11 +3,6 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Dictionary } from "@/i18n/types";
-import {
-  buildContactMailto,
-  buildContactPlainText,
-  deliverContactFromBrowser,
-} from "@/lib/contact-browser";
 
 type FormLabels = Dictionary["contact"]["form"];
 
@@ -27,83 +22,50 @@ type ContactData = {
 const MESSAGE_LIMIT = 2000;
 
 export function ContactForm({ className, labels }: ContactFormProps) {
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "fallback" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
   const [subject, setSubject] = useState("");
   const [messageLength, setMessageLength] = useState(0);
-  const [pending, setPending] = useState<ContactData | null>(null);
-  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
-    setCopied(false);
 
     const formData = new FormData(e.currentTarget);
-    if (formData.get("website")) {
-      setStatus("success");
-      return;
-    }
-
-    const data: ContactData = {
+    const data: ContactData & { website: string } = {
       name: (formData.get("name") as string) ?? "",
       email: (formData.get("email") as string) ?? "",
       company: (formData.get("company") as string) ?? "",
       subject: (formData.get("subject") as string) ?? "",
       message: (formData.get("message") as string) ?? "",
+      website: (formData.get("website") as string) ?? "",
     };
 
     try {
-      let delivered = false;
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-      try {
-        const res = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
+      const contentType = res.headers.get("content-type") ?? "";
+      const payload = contentType.includes("application/json")
+        ? ((await res.json()) as { ok?: boolean; saved?: boolean })
+        : null;
 
-        const contentType = res.headers.get("content-type") ?? "";
-        const payload = contentType.includes("application/json")
-          ? ((await res.json()) as { ok?: boolean; error?: string })
-          : null;
-
-        delivered = res.ok && payload?.ok === true;
-      } catch {
-        delivered = false;
-      }
-
-      if (!delivered) {
-        delivered = await deliverContactFromBrowser(data);
-      }
-
-      if (!delivered) {
-        setPending(data);
-        setStatus("fallback");
+      if (!res.ok || payload?.ok !== true || payload.saved !== true) {
+        setStatus("error");
         return;
       }
 
-      setPending(null);
       setStatus("success");
       formRef.current?.reset();
       setSubject("");
       setMessageLength(0);
     } catch {
-      setPending(data);
-      setStatus("fallback");
-    }
-  }
-
-  async function copyPending() {
-    if (!pending) return;
-    try {
-      await navigator.clipboard.writeText(buildContactPlainText(pending));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
+      setStatus("error");
     }
   }
 
@@ -149,10 +111,7 @@ export function ContactForm({ className, labels }: ContactFormProps) {
       ref={formRef}
       onSubmit={handleSubmit}
       onInput={() => {
-        if (status === "fallback") {
-          setStatus("idle");
-          setPending(null);
-        }
+        if (status === "error") setStatus("idle");
       }}
       className={className}
       aria-busy={busy}
@@ -189,9 +148,16 @@ export function ContactForm({ className, labels }: ContactFormProps) {
               type="email"
               required
               autoComplete="email"
+              aria-describedby="email-hint"
               className={inputClass}
               placeholder={labels.placeholders.email}
             />
+            <p
+              id="email-hint"
+              className="mt-2 text-xs text-[var(--color-text-dim)]"
+            >
+              {labels.emailHint}
+            </p>
           </div>
         </div>
 
@@ -208,10 +174,7 @@ export function ContactForm({ className, labels }: ContactFormProps) {
                   type="button"
                   onClick={() => {
                     setSubject(topic);
-                    if (status === "fallback") {
-                      setStatus("idle");
-                      setPending(null);
-                    }
+                    if (status === "error") setStatus("idle");
                   }}
                   aria-pressed={active}
                   className={
@@ -283,33 +246,6 @@ export function ContactForm({ className, labels }: ContactFormProps) {
           {busy ? labels.submitting : labels.submit}
         </Button>
       </div>
-
-      {status === "fallback" && pending ? (
-        <div
-          className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)]/70 p-4 sm:p-5"
-          role="status"
-        >
-          <p className="text-sm font-semibold text-black">{labels.fallbackTitle}</p>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            {labels.fallbackBody}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href={buildContactMailto(pending)}
-              className="inline-flex items-center rounded-full bg-black px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#333]"
-            >
-              {labels.openMail}
-            </a>
-            <button
-              type="button"
-              onClick={copyPending}
-              className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-white/70 px-4 py-2 text-xs font-semibold text-black transition-colors hover:border-black"
-            >
-              {copied ? labels.copied : labels.copyMessage}
-            </button>
-          </div>
-        </div>
-      ) : null}
 
       {status === "error" ? (
         <p className="mt-4 text-sm font-medium text-red-600" role="alert">
