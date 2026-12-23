@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Dictionary } from "@/i18n/types";
+import { deliverContactFromBrowser } from "@/lib/contact-browser";
 
 type FormLabels = Dictionary["contact"]["form"];
 
@@ -31,38 +32,41 @@ export function ContactForm({ className, labels }: ContactFormProps) {
       message: formData.get("message") as string,
     };
 
+    const form = e.currentTarget;
+
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      let delivered = false;
 
-      const contentType = res.headers.get("content-type") ?? "";
-      const payload = contentType.includes("application/json")
-        ? ((await res.json()) as { error?: string })
-        : null;
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
 
-      if (!res.ok) {
-        throw new Error(
-          res.status === 503 ? labels.unavailable : labels.error
-        );
+        const contentType = res.headers.get("content-type") ?? "";
+        const payload = contentType.includes("application/json")
+          ? ((await res.json()) as { ok?: boolean; error?: string })
+          : null;
+
+        delivered = res.ok && payload?.ok === true;
+      } catch {
+        delivered = false;
       }
 
-      if (!payload) {
-        throw new Error(labels.error);
+      if (!delivered) {
+        delivered = await deliverContactFromBrowser(data);
+      }
+
+      if (!delivered) {
+        throw new Error(labels.unavailable);
       }
 
       setStatus("success");
-      (e.target as HTMLFormElement).reset();
-    } catch (err) {
+      form.reset();
+    } catch {
       setStatus("error");
-      setErrorMessage(
-        err instanceof Error &&
-          (err.message === labels.unavailable || err.message === labels.error)
-          ? err.message
-          : labels.error
-      );
+      setErrorMessage(labels.unavailable);
     }
   }
 

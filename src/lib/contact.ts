@@ -114,16 +114,15 @@ export async function deliverContactEmail(
   data: ContactInput,
   requestOrigin?: string | null
 ): Promise<boolean> {
+  const activated = await postToFormSubmit(data, ACTIVATED_FORMSUBMIT_ORIGIN);
+  if (activated.ok) return true;
+
   const siteUrl =
     requestOrigin?.replace(/\/$/, "") ||
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    ACTIVATED_FORMSUBMIT_ORIGIN;
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 
-  const first = await postToFormSubmit(data, siteUrl);
-  if (first.ok) return true;
-
-  if (first.needsActivation && siteUrl !== ACTIVATED_FORMSUBMIT_ORIGIN) {
-    const fallback = await postToFormSubmit(data, ACTIVATED_FORMSUBMIT_ORIGIN);
+  if (siteUrl && siteUrl !== ACTIVATED_FORMSUBMIT_ORIGIN) {
+    const fallback = await postToFormSubmit(data, siteUrl);
     return fallback.ok;
   }
 

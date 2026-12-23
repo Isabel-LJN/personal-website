@@ -26,8 +26,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
 
+  const databaseUrl = process.env.DATABASE_URL ?? "";
+  const skipLocalDbOnVercel =
+    Boolean(process.env.VERCEL) && /localhost|127\.0\.0\.1/.test(databaseUrl);
+
   let saved = false;
-  if (await isDbAvailable()) {
+  if (!skipLocalDbOnVercel && (await isDbAvailable())) {
     try {
       await prisma.contactSubmission.create({
         data: {
