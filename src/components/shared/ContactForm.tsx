@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Dictionary } from "@/i18n/types";
-import { deliverContactFromBrowser } from "@/lib/contact-browser";
+import {
+  buildContactMailto,
+  deliverContactFromBrowser,
+} from "@/lib/contact-browser";
 
 type FormLabels = Dictionary["contact"]["form"];
 
@@ -59,7 +62,10 @@ export function ContactForm({ className, labels }: ContactFormProps) {
       }
 
       if (!delivered) {
-        throw new Error(labels.unavailable);
+        window.location.href = buildContactMailto(data);
+        setStatus("error");
+        setErrorMessage(labels.mailto);
+        return;
       }
 
       setStatus("success");
@@ -160,7 +166,15 @@ export function ContactForm({ className, labels }: ContactFormProps) {
         )}
 
         {status === "error" && (
-          <p className="text-sm font-medium text-red-600">{errorMessage}</p>
+          <p
+            className={
+              errorMessage === labels.mailto
+                ? "text-sm font-medium text-[var(--color-text-secondary)]"
+                : "text-sm font-medium text-red-600"
+            }
+          >
+            {errorMessage}
+          </p>
         )}
       </div>
     </form>

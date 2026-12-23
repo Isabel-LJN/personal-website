@@ -648,6 +648,7 @@ const en: Dictionary = {
       success: "Message sent. I'll reply soon.",
       error: "Couldn't send. Try again later, or email me directly.",
       unavailable: "Couldn't deliver the message. Try again, or email me directly.",
+      mailto: "Your mail app is open. Review the message and press send.",
       placeholders: {
         name: "Your name",
         email: "you@example.com",

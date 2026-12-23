@@ -6,7 +6,22 @@ type BrowserContact = {
   message: string;
 };
 
-const CONTACT_TO_EMAIL = "15171181332@163.com";
+export const CONTACT_TO_EMAIL = "15171181332@163.com";
+
+export function buildContactMailto(data: BrowserContact): string {
+  const lines = [
+    `姓名：${data.name.trim()}`,
+    `邮箱：${data.email.trim()}`,
+    `公司：${data.company.trim() || "—"}`,
+    "",
+    data.message.trim(),
+  ];
+  const params = new URLSearchParams({
+    subject: `[个人网站留言] ${data.subject.trim()}`,
+    body: lines.join("\n"),
+  });
+  return `mailto:${CONTACT_TO_EMAIL}?${params.toString().replace(/\+/g, "%20")}`;
+}
 
 export async function deliverContactFromBrowser(
   data: BrowserContact
