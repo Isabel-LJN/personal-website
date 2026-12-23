@@ -55,15 +55,14 @@ export function getContactRecipient(): string {
   return fromEnv || DEFAULT_CONTACT_TO_EMAIL;
 }
 
-export async function deliverContactEmail(
+// FormSubmit activates each Origin separately. This one has already been activated.
+const ACTIVATED_FORMSUBMIT_ORIGIN = "http://localhost:3000";
+
+async function postToFormSubmit(
   data: ContactInput,
-  requestOrigin?: string | null
-): Promise<boolean> {
+  origin: string
+): Promise<{ ok: boolean; needsActivation: boolean }> {
   const to = getContactRecipient();
-  const siteUrl =
-    requestOrigin?.replace(/\/$/, "") ||
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "http://localhost:3000";
 
   const response = await fetch(
     `https://formsubmit.co/ajax/${encodeURIComponent(to)}`,
@@ -72,8 +71,8 @@ export async function deliverContactEmail(
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        Origin: siteUrl,
-        Referer: `${siteUrl}/contact`,
+        Origin: origin,
+        Referer: `${origin}/contact`,
       },
       body: JSON.stringify({
         name: data.name,
@@ -89,19 +88,44 @@ export async function deliverContactEmail(
     }
   );
 
-  if (!response.ok) return false;
+  if (!response.ok) return { ok: false, needsActivation: false };
 
   try {
     const result = (await response.json()) as {
       success?: string | boolean;
       message?: string;
     };
-    if (result.success === true || result.success === "true") return true;
-    if (result.message) {
-      console.error("[contact] formsubmit:", result.message);
+    if (result.success === true || result.success === "true") {
+      return { ok: true, needsActivation: false };
     }
-    return false;
+    if (result.message) {
+      console.error(`[contact] formsubmit (${origin}):`, result.message);
+    }
+    return {
+      ok: false,
+      needsActivation: /activation/i.test(result.message ?? ""),
+    };
   } catch {
-    return false;
+    return { ok: false, needsActivation: false };
   }
+}
+
+export async function deliverContactEmail(
+  data: ContactInput,
+  requestOrigin?: string | null
+): Promise<boolean> {
+  const siteUrl =
+    requestOrigin?.replace(/\/$/, "") ||
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    ACTIVATED_FORMSUBMIT_ORIGIN;
+
+  const first = await postToFormSubmit(data, siteUrl);
+  if (first.ok) return true;
+
+  if (first.needsActivation && siteUrl !== ACTIVATED_FORMSUBMIT_ORIGIN) {
+    const fallback = await postToFormSubmit(data, ACTIVATED_FORMSUBMIT_ORIGIN);
+    return fallback.ok;
+  }
+
+  return false;
 }
