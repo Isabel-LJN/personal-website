@@ -8,6 +8,18 @@ type BrowserContact = {
 
 export const CONTACT_TO_EMAIL = "15171181332@163.com";
 
+export function buildContactPlainText(data: BrowserContact): string {
+  return [
+    `收件人：${CONTACT_TO_EMAIL}`,
+    `主题：[个人网站留言] ${data.subject.trim()}`,
+    `姓名：${data.name.trim()}`,
+    `邮箱：${data.email.trim()}`,
+    `公司：${data.company.trim() || "—"}`,
+    "",
+    data.message.trim(),
+  ].join("\n");
+}
+
 export function buildContactMailto(data: BrowserContact): string {
   const lines = [
     `姓名：${data.name.trim()}`,

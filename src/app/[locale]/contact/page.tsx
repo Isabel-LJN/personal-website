@@ -53,16 +53,27 @@ export default async function ContactPage({
         ])}
       />
 
-      <ContactHero dict={dict} />
-
-      <section className="pb-24 lg:pb-32">
+      <section className="pt-8 pb-24 sm:pt-10 lg:pb-32">
         <div className="editorial-container">
-          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 xl:gap-20">
-            <ContactAside dict={dict} />
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 xl:gap-16">
+            <div className="flex flex-col gap-8 lg:sticky lg:top-28">
+              <ContactHero dict={dict} />
+              <ContactAside dict={dict} />
+            </div>
 
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-sm sm:p-8 lg:p-10">
-              <p className="aw-label mb-6">{dict.contact.aside.formTitle}</p>
-              <ContactForm labels={dict.contact.form} />
+            <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-[var(--color-border)] px-6 py-4 sm:px-8 lg:px-10">
+                <p className="text-base font-semibold tracking-tight text-black">
+                  {dict.contact.aside.formTitle}
+                </p>
+                <span
+                  className="size-2 rounded-full bg-[var(--color-accent)]"
+                  aria-hidden
+                />
+              </div>
+              <div className="p-6 sm:p-8 lg:p-10">
+                <ContactForm labels={dict.contact.form} />
+              </div>
             </div>
           </div>
         </div>

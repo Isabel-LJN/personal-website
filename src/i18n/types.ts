@@ -255,6 +255,8 @@ export interface Dictionary {
       emailLabel: string;
       responseNote: string;
       formTitle: string;
+      copy: string;
+      copied: string;
     };
     form: {
       name: string;
@@ -262,12 +264,21 @@ export interface Dictionary {
       company: string;
       subject: string;
       message: string;
+      optional: string;
+      topics: string[];
       submit: string;
       submitting: string;
       success: string;
+      successTitle: string;
+      sendAnother: string;
       error: string;
       unavailable: string;
       mailto: string;
+      fallbackTitle: string;
+      fallbackBody: string;
+      openMail: string;
+      copyMessage: string;
+      copied: string;
       placeholders: {
         name: string;
         email: string;

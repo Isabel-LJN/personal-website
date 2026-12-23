@@ -1,4 +1,4 @@
-import { ContactVisual } from "./ContactVisual";
+import { CopyEmailButton } from "./CopyEmailButton";
 import { giteeUrl } from "@/lib/seo";
 import type { Dictionary } from "@/i18n/types";
 
@@ -10,32 +10,40 @@ export function ContactAside({ dict }: ContactAsideProps) {
   const { contact, meta } = dict;
 
   return (
-    <aside className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
-      <ContactVisual />
-
-      <div className="space-y-4">
-        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/80 p-5 backdrop-blur-sm">
-          <p className="aw-label mb-2">{contact.aside.emailLabel}</p>
+    <aside className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/80">
+      <div className="h-1 bg-[var(--color-accent)]" aria-hidden />
+      <div className="p-5 sm:p-6">
+        <p className="aw-label mb-3">{contact.aside.emailLabel}</p>
+        <div className="flex items-center justify-between gap-3">
           <a
             href={`mailto:${meta.email}`}
-            className="break-all text-base font-semibold text-black transition-colors hover:text-[var(--color-text-secondary)]"
+            className="min-w-0 break-all text-base font-semibold text-black underline decoration-transparent underline-offset-4 transition-colors hover:decoration-[var(--color-accent)]"
           >
             {meta.email}
           </a>
-          <p className="aw-body mt-3 text-sm">{contact.aside.responseNote}</p>
+          <CopyEmailButton
+            email={meta.email}
+            copyLabel={contact.aside.copy}
+            copiedLabel={contact.aside.copied}
+          />
         </div>
-
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={giteeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/60 px-4 py-2 text-xs font-medium uppercase tracking-wider text-black transition-colors hover:border-black"
-          >
-            Gitee →
-          </a>
-        </div>
+        <p className="mt-3 flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+          <span
+            className="size-1.5 shrink-0 rounded-full bg-[#3d6b5a]"
+            aria-hidden
+          />
+          {contact.aside.responseNote}
+        </p>
       </div>
+      <a
+        href={giteeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-between border-t border-[var(--color-border)] px-5 py-4 text-sm font-medium text-black transition-colors hover:bg-white/60 sm:px-6"
+      >
+        Gitee
+        <span aria-hidden>→</span>
+      </a>
     </aside>
   );
 }
